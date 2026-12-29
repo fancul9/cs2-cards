@@ -303,14 +303,14 @@ label {
 
 .card-scale-box {
   position: relative;
-  width: calc(344px * var(--card-scale, 1));
-  height: calc(452px * var(--card-scale, 1));
+  width: calc(312px * var(--card-scale, 1));
+  height: calc(476px * var(--card-scale, 1));
   flex-shrink: 0;
 }
 
 .card-scale-inner {
-  width: 344px;
-  height: 452px;
+  width: 312px;
+  height: 476px;
   transform: scale(var(--card-scale, 1));
   transform-origin: top left;
 }
@@ -326,10 +326,12 @@ label {
   --c-dark: #1d0d06;
   --c-mid: #47200d;
   --c-light: #ffd58a;
-  font-family: "Tektur", "Roboto", "Segoe UI", sans-serif;
+  --c-stat-color: var(--c-light);
+  --c-font: "Tektur", "Roboto", "Segoe UI", sans-serif;
+  font-family: var(--c-font);
   position: relative;
-  width: 344px;
-  height: 452px;
+  width: 312px;
+  height: 476px;
   user-select: none;
   transform-style: preserve-3d;
   transition: transform 0.16s ease-out, filter 0.2s ease;
@@ -526,6 +528,18 @@ label {
   background: none;
 }
 
+.dcard--fx-tactical .dcard__fx {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 312 476' fill='none'%3E%3Cdefs%3E%3CradialGradient id='g1' cx='58%25' cy='31%25' r='38%25'%3E%3Cstop offset='0%25' stop-color='%23ff9436' stop-opacity='0.34'/%3E%3Cstop offset='55%25' stop-color='%23ff7b1c' stop-opacity='0.12'/%3E%3Cstop offset='100%25' stop-color='%23ff7b1c' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='312' height='476' fill='url(%23g1)'/%3E%3Cg stroke='%23ff9e42' stroke-opacity='0.65'%3E%3Ccircle cx='182' cy='150' r='64' stroke-width='2.2'/%3E%3Ccircle cx='182' cy='150' r='44' stroke-width='1.1' stroke-dasharray='6 5'/%3E%3Cline x1='182' y1='70' x2='182' y2='230' stroke-width='1.6'/%3E%3Cline x1='102' y1='150' x2='262' y2='150' stroke-width='1.6'/%3E%3C/g%3E%3Cg stroke='%23ffd27d' stroke-opacity='0.78'%3E%3Ccircle cx='236' cy='106' r='24' stroke-width='1.6'/%3E%3Ccircle cx='236' cy='106' r='14' stroke-width='1' stroke-dasharray='3 3'/%3E%3Cline x1='236' y1='74' x2='236' y2='138' stroke-width='1.2'/%3E%3Cline x1='204' y1='106' x2='268' y2='106' stroke-width='1.2'/%3E%3C/g%3E%3Cline x1='10' y1='320' x2='110' y2='220' stroke='%23ff8c2b' stroke-width='2.4' stroke-opacity='0.75'/%3E%3Cline x1='24' y1='328' x2='96' y2='256' stroke='%23ffd699' stroke-width='1' stroke-opacity='0.55'/%3E%3Cline x1='195' y1='96' x2='274' y2='22' stroke='%234dc3ff' stroke-width='2' stroke-opacity='0.55'/%3E%3Cline x1='104' y1='455' x2='148' y2='408' stroke='%23ff8c2b' stroke-width='1.8' stroke-opacity='0.55'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 90% 60% at 58% 30%, rgba(255, 148, 54, 0.22), transparent 62%),
+    radial-gradient(ellipse 70% 50% at 86% 14%, rgba(77, 195, 255, 0.2), transparent 55%),
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 3px, transparent 3px 8px),
+    repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.42) 0 3px, transparent 3px 8px),
+    linear-gradient(180deg, rgba(13, 21, 34, 0.72) 0%, rgba(16, 26, 42, 0.58) 55%, rgba(9, 15, 26, 0.85) 100%);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 52%, 100% 52%, 100% 100%;
+  background-repeat: no-repeat;
+}
+
 @keyframes dcardSparksPulse {
   0% { opacity: 0.72; }
   100% { opacity: 1; }
@@ -537,7 +551,7 @@ label {
   z-index: 6;
   width: 100%;
   height: 100%;
-  padding: 32px 26px 22px;
+  padding: 32px 20px 26px;
   display: flex;
   flex-direction: column;
 }
@@ -546,7 +560,7 @@ label {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px;
   min-height: 184px;
 }
 
@@ -554,37 +568,37 @@ label {
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 82px;
+  width: 72px;
   flex-shrink: 0;
   padding-top: 6px;
 }
 
 .dcard__ovr {
-  font-size: 56px;
+  font-size: 52px;
   font-weight: 900;
   line-height: 0.92;
   letter-spacing: -1px;
-  color: var(--c-light);
+  color: var(--c-stat-color, var(--c-light));
   text-shadow: 0 3px 0 rgba(0, 0, 0, 0.65);
 }
 
 .dcard__pos {
   margin-top: 4px;
-  font-size: 19px;
+  font-size: 17px;
   font-weight: 900;
-  letter-spacing: 1.5px;
+  letter-spacing: 1.4px;
   text-transform: uppercase;
   color: #fff;
   text-shadow: 0 2px 0 rgba(0, 0, 0, 0.65);
 }
 
 .dcard__flag {
-  margin-top: 8px;
+  margin-top: 7px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 28px;
+  width: 40px;
+  height: 26px;
   border-radius: 3px;
   overflow: hidden;
   border: 1.5px solid rgba(255, 255, 255, 0.45);
@@ -602,12 +616,12 @@ label {
 }
 
 .dcard__team-logo-wrap {
-  margin-top: 8px;
+  margin-top: 7px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
 }
 
 .dcard__team-logo-wrap[hidden],
@@ -654,8 +668,8 @@ label {
 
 .dcard__portrait-wrap {
   position: relative;
-  width: 182px;
-  height: 188px;
+  width: 174px;
+  height: 186px;
   border-radius: 10px;
   overflow: hidden;
   background: transparent;
@@ -723,8 +737,8 @@ label {
 }
 
 .dcard__name-wrap {
-  margin: 2px 8px 6px;
-  padding: 5px 4px;
+  margin: 4px 6px 8px;
+  padding: 6px 4px;
   text-align: center;
   border-top: 1.5px solid rgba(var(--c-accent-rgb), 0.6);
   border-bottom: 1.5px solid rgba(var(--c-accent-rgb), 0.6);
@@ -732,9 +746,9 @@ label {
 
 .dcard__name {
   display: block;
-  font-size: 32px;
+  font-size: 30px;
   font-weight: 900;
-  letter-spacing: 2.6px;
+  letter-spacing: 2px;
   text-transform: uppercase;
   color: #fff;
   line-height: 1.05;
@@ -748,8 +762,8 @@ label {
   position: relative;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 7px 16px;
-  padding: 4px 12px 2px;
+  gap: 9px 12px;
+  padding: 6px 6px 4px;
 }
 
 .dcard__stats::before {
@@ -774,7 +788,7 @@ label {
   font-size: 26px;
   font-weight: 900;
   line-height: 1;
-  color: var(--c-light);
+  color: var(--c-stat-color, var(--c-light));
   min-width: 34px;
   text-align: right;
   text-shadow: 0 2px 0 rgba(0, 0, 0, 0.65);
@@ -792,12 +806,12 @@ label {
 
 .dcard__footer {
   margin-top: auto;
-  margin-bottom: 6px;
-  padding-top: 2px;
+  margin-bottom: 10px;
+  padding-top: 4px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3px;
+  gap: 4px;
 }
 
 .dcard__footer-text {
@@ -1259,6 +1273,17 @@ label {
 .cb-swatch--active {
   outline: 2.5px solid #fff;
   transform: scale(1.1);
+}
+
+.cb-swatch--auto {
+  width: auto;
+  padding: 0 10px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #fff;
+  background: linear-gradient(135deg, #2a3358, #141930);
 }
 
 .cb-color-picker {

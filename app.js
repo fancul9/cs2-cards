@@ -24,15 +24,17 @@ const CARD_COLOR_SWATCHES = [
 ];
 
 const CARD_FRAME_LIST = [
+  { id: "champion", label: "🏆 Чемпіон" },
   { id: "legend", label: "🛡️ Легенда" },
   { id: "double", label: "⚡ Подвійний неон" },
   { id: "crown", label: "👑 Корона MVP" },
   { id: "cyber", label: "🔷 Кібер-тех" },
-  { id: "gold", label: "🏆 Чемпіон" },
+  { id: "gold", label: "💛 Золото" },
   { id: "minimal", label: "✨ Тонкий неон" }
 ];
 
 const CARD_FX_LIST = [
+  { id: "tactical", label: "🎯 Тактичний HUD" },
   { id: "carbon", label: "🛡️ Карбон" },
   { id: "sparks", label: "✨ Іскри" },
   { id: "galaxy", label: "🌌 Галактика" },
@@ -40,6 +42,27 @@ const CARD_FX_LIST = [
   { id: "energy", label: "⚡ Енергія" },
   { id: "holo", label: "🌈 Голограма" },
   { id: "clean", label: "🧹 Чистий" }
+];
+
+const CARD_TEXT_COLOR_SWATCHES = [
+  { id: "auto", label: "Авто (під картку)", hex: "" },
+  { id: "white", label: "Чистий білий", hex: "#ffffff" },
+  { id: "champgold", label: "Золотий Чемпіон", hex: "#ffe57f" },
+  { id: "orange", label: "CS2 Помаранчевий", hex: "#ff9e2c" },
+  { id: "cyan", label: "Неон Блакитний", hex: "#5ce1ff" },
+  { id: "green", label: "Неон Зелений", hex: "#6dff8e" },
+  { id: "red", label: "Неон Червоний", hex: "#ff5c7a" },
+  { id: "violet", label: "Неон Фіолетовий", hex: "#d69eff" }
+];
+
+const CARD_FONT_LIST = [
+  { id: "tektur", label: "⚔️ Кібер (Tektur)", stack: '"Tektur", "Roboto", sans-serif' },
+  { id: "chakra", label: "🔷 Гострі кути (Chakra)", stack: '"Chakra Petch", "Tektur", sans-serif' },
+  { id: "russo", label: "🛡️ Строгий (Russo One)", stack: '"Russo One", "Roboto", sans-serif' },
+  { id: "oswald", label: "🏆 FIFA / Спортивний (Oswald)", stack: '"Oswald", "Roboto", sans-serif' },
+  { id: "barlow", label: "🎯 Тактичний (Barlow)", stack: '"Barlow Condensed", "Roboto", sans-serif' },
+  { id: "orbitron", label: "🚀 Неон HUD (Orbitron)", stack: '"Orbitron", "Tektur", sans-serif' },
+  { id: "rubik", label: "⚡ Чіткий (Rubik)", stack: '"Rubik", "Roboto", sans-serif' }
 ];
 
 const CARD_STAT_DEFS = [
@@ -127,6 +150,8 @@ const cardState = {
   badge: "PROFESSOR · IGL",
   footer: "FURIA ESPORTS",
   color: "#ff8c1a",
+  textColor: "",
+  font: "tektur",
   frame: "legend",
   fx: "carbon",
   statLang: "en",
@@ -210,13 +235,64 @@ function getFlagSvg(code) {
 }
 
 function getCardFrameSvg(frameId) {
-  const outer = "M172,6 L212,19 L288,24 L338,46 L338,378 L266,414 L172,447 L78,414 L6,378 L6,46 L56,24 L132,19 Z";
-  const inner = "M172,15 L209,27 L283,31 L330,51 L330,373 L262,406 L172,437 L82,406 L14,373 L14,51 L61,31 L135,27 Z";
+  const outer = "M156,6 L193,18 L262,23 L306,45 L306,401 L242,438 L156,471 L70,438 L6,401 L6,45 L50,23 L119,18 Z";
+  const inner = "M156,15 L190,26 L257,30 L298,50 L298,396 L238,430 L156,461 L74,430 L14,396 L14,50 L55,30 L122,26 Z";
+
+  if (frameId === "champion") {
+    const ticksLeft = Array.from({ length: 14 }, (_, i) => {
+      const y = 74 + i * 7;
+      const len = i % 3 === 0 ? 7 : 4;
+      return `<line x1="21" y1="${y}" x2="${21 + len}" y2="${y}" stroke="rgba(130,190,255,0.45)" stroke-width="1.2"/>`;
+    }).join("");
+    const ticksRight = Array.from({ length: 14 }, (_, i) => {
+      const y = 266 + i * 7;
+      const len = i % 3 === 0 ? 7 : 4;
+      return `<line x1="${291 - len}" y1="${y}" x2="291" y2="${y}" stroke="rgba(255,212,130,0.52)" stroke-width="1.2"/>`;
+    }).join("");
+
+    return `<svg viewBox="0 0 312 476" fill="none">
+      <defs>
+        <linearGradient id="champGoldOut" x1="0" y1="0" x2="312" y2="476" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#fff4c4"/>
+          <stop offset="22%" stop-color="#e3b657"/>
+          <stop offset="48%" stop-color="#8b6220"/>
+          <stop offset="74%" stop-color="#f2cf7e"/>
+          <stop offset="100%" stop-color="#b58330"/>
+        </linearGradient>
+        <linearGradient id="champGoldIn" x1="312" y1="0" x2="0" y2="476" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#ffeaa0"/>
+          <stop offset="50%" stop-color="#c49138"/>
+          <stop offset="100%" stop-color="#fff1b8"/>
+        </linearGradient>
+      </defs>
+      <!-- Outer beveled gold shield -->
+      <path d="${outer}" stroke="#2b1b06" stroke-width="11" stroke-linejoin="round"/>
+      <path d="${outer}" stroke="url(#champGoldOut)" stroke-width="7.5" stroke-linejoin="round"/>
+      <path d="${inner}" stroke="url(#champGoldIn)" stroke-width="2" stroke-linejoin="round"/>
+      <!-- Ornate curved top crown accent -->
+      <path d="M116,19 Q136,24 156,5 Q176,24 196,19" stroke="#fff3be" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <!-- Upper shoulder metallic wings -->
+      <path d="M52,25 L94,15 L84,23 L56,31 Z" fill="url(#champGoldOut)" stroke="#2b1b06" stroke-width="1"/>
+      <path d="M260,25 L218,15 L228,23 L256,31 Z" fill="url(#champGoldOut)" stroke="#2b1b06" stroke-width="1"/>
+      <!-- Lower side armor flanges -->
+      <path d="M4,296 L14,306 L14,370 L4,380 Z" fill="url(#champGoldOut)" stroke="#2b1b06" stroke-width="1.2"/>
+      <path d="M308,296 L298,306 L298,370 L308,380 Z" fill="url(#champGoldOut)" stroke="#2b1b06" stroke-width="1.2"/>
+      <!-- Top glowing tactical crosshair under peak -->
+      <g stroke="#ffb357" stroke-width="1.5">
+        <circle cx="156" cy="40" r="9.5"/>
+        <line x1="156" y1="26" x2="156" y2="54"/>
+        <line x1="142" y1="40" x2="170" y2="40"/>
+      </g>
+      <!-- Tactical HUD ruler ticks -->
+      ${ticksLeft}
+      ${ticksRight}
+    </svg>`;
+  }
 
   if (frameId === "double") {
-    return `<svg viewBox="0 0 344 452" fill="none">
+    return `<svg viewBox="0 0 312 476" fill="none">
       <defs>
-        <linearGradient id="legMetal" x1="0" y1="0" x2="344" y2="452" gradientUnits="userSpaceOnUse">
+        <linearGradient id="legMetal" x1="0" y1="0" x2="312" y2="476" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stop-color="#ffffff"/>
           <stop offset="35%" stop-color="var(--c-accent)"/>
           <stop offset="70%" stop-color="var(--c-light)"/>
@@ -225,16 +301,16 @@ function getCardFrameSvg(frameId) {
       </defs>
       <path d="${outer}" stroke="url(#legMetal)" stroke-width="7" stroke-linejoin="round"/>
       <path d="${inner}" stroke="var(--c-accent)" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M12,110 L12,54 L58,34 M332,110 L332,54 L286,34" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
-      <path d="M12,318 L12,372 L82,405 M332,318 L332,372 L262,405" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
-      <path d="M150,24 L172,11 L194,24" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M12,112 L12,53 L53,33 M300,112 L300,53 L259,33" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M12,338 L12,395 L74,429 M300,338 L300,395 L238,429" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M135,24 L156,11 L177,24" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>`;
   }
 
   if (frameId === "crown") {
-    return `<svg viewBox="0 0 344 452" fill="none">
+    return `<svg viewBox="0 0 312 476" fill="none">
       <defs>
-        <linearGradient id="legMetal" x1="0" y1="0" x2="344" y2="452" gradientUnits="userSpaceOnUse">
+        <linearGradient id="legMetal" x1="0" y1="0" x2="312" y2="476" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stop-color="#fff4b8"/>
           <stop offset="45%" stop-color="var(--c-accent)"/>
           <stop offset="100%" stop-color="#fff4b8"/>
@@ -242,16 +318,16 @@ function getCardFrameSvg(frameId) {
       </defs>
       <path d="${outer}" stroke="url(#legMetal)" stroke-width="6.5" stroke-linejoin="round"/>
       <path d="${inner}" stroke="rgba(255,244,184,0.55)" stroke-width="1.8" stroke-linejoin="round"/>
-      <path d="M148,26 L154,10 L164,19 L172,4 L180,19 L190,10 L196,26 Z" fill="var(--c-light)" stroke="#000" stroke-width="2" stroke-linejoin="round"/>
-      <path d="M6,126 L18,138 L18,210 L6,222 M338,126 L326,138 L326,210 L338,222" stroke="var(--c-light)" stroke-width="3" stroke-linejoin="round"/>
-      <polygon points="172,428 182,438 172,448 162,438" fill="var(--c-light)" stroke="#000" stroke-width="1.8"/>
+      <path d="M133,26 L139,10 L148,19 L156,4 L164,19 L173,10 L179,26 Z" fill="var(--c-light)" stroke="#000" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M6,130 L17,142 L17,220 L6,232 M306,130 L295,142 L295,220 L306,232" stroke="var(--c-light)" stroke-width="3" stroke-linejoin="round"/>
+      <polygon points="156,451 165,461 156,471 147,461" fill="var(--c-light)" stroke="#000" stroke-width="1.8"/>
     </svg>`;
   }
 
   if (frameId === "cyber") {
-    return `<svg viewBox="0 0 344 452" fill="none">
+    return `<svg viewBox="0 0 312 476" fill="none">
       <defs>
-        <linearGradient id="legMetal" x1="0" y1="0" x2="344" y2="452" gradientUnits="userSpaceOnUse">
+        <linearGradient id="legMetal" x1="0" y1="0" x2="312" y2="476" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stop-color="var(--c-light)"/>
           <stop offset="50%" stop-color="var(--c-accent)"/>
           <stop offset="100%" stop-color="var(--c-light)"/>
@@ -259,16 +335,16 @@ function getCardFrameSvg(frameId) {
       </defs>
       <path d="${outer}" stroke="url(#legMetal)" stroke-width="5" stroke-linejoin="miter"/>
       <path d="${inner}" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" stroke-dasharray="14 6"/>
-      <path d="M134,20 L172,8 L210,20" stroke="#ffffff" stroke-width="4" stroke-linecap="square"/>
-      <path d="M8,154 L18,154 M8,166 L18,166 M8,178 L18,178 M336,154 L326,154 M336,166 L326,166 M336,178 L326,178" stroke="var(--c-light)" stroke-width="3"/>
-      <path d="M140,432 L172,444 L204,432" stroke="#ffffff" stroke-width="3.5"/>
+      <path d="M120,20 L156,8 L192,20" stroke="#ffffff" stroke-width="4" stroke-linecap="square"/>
+      <path d="M8,160 L17,160 M8,172 L17,172 M8,184 L17,184 M304,160 L295,160 M304,172 L295,172 M304,184 L295,184" stroke="var(--c-light)" stroke-width="3"/>
+      <path d="M126,456 L156,468 L186,456" stroke="#ffffff" stroke-width="3.5"/>
     </svg>`;
   }
 
   if (frameId === "gold") {
-    return `<svg viewBox="0 0 344 452" fill="none">
+    return `<svg viewBox="0 0 312 476" fill="none">
       <defs>
-        <linearGradient id="legMetal" x1="0" y1="0" x2="344" y2="452" gradientUnits="userSpaceOnUse">
+        <linearGradient id="legMetal" x1="0" y1="0" x2="312" y2="476" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stop-color="#fff6c2"/>
           <stop offset="30%" stop-color="#ffd000"/>
           <stop offset="65%" stop-color="#d48806"/>
@@ -277,27 +353,27 @@ function getCardFrameSvg(frameId) {
       </defs>
       <path d="${outer}" stroke="url(#legMetal)" stroke-width="8" stroke-linejoin="round"/>
       <path d="${inner}" stroke="#fff6c2" stroke-width="2" stroke-linejoin="round"/>
-      <circle cx="172" cy="14" r="7" fill="#ffd000" stroke="#000" stroke-width="2"/>
-      <circle cx="172" cy="14" r="3" fill="#ffffff"/>
-      <circle cx="14" cy="52" r="4" fill="#fff6c2"/>
-      <circle cx="330" cy="52" r="4" fill="#fff6c2"/>
-      <circle cx="14" cy="372" r="4" fill="#fff6c2"/>
-      <circle cx="330" cy="372" r="4" fill="#fff6c2"/>
+      <circle cx="156" cy="14" r="7" fill="#ffd000" stroke="#000" stroke-width="2"/>
+      <circle cx="156" cy="14" r="3" fill="#ffffff"/>
+      <circle cx="14" cy="51" r="4" fill="#fff6c2"/>
+      <circle cx="298" cy="51" r="4" fill="#fff6c2"/>
+      <circle cx="14" cy="395" r="4" fill="#fff6c2"/>
+      <circle cx="298" cy="395" r="4" fill="#fff6c2"/>
     </svg>`;
   }
 
   if (frameId === "minimal") {
-    return `<svg viewBox="0 0 344 452" fill="none">
+    return `<svg viewBox="0 0 312 476" fill="none">
       <path d="${outer}" stroke="var(--c-light)" stroke-width="3.5" stroke-linejoin="round"/>
-      <circle cx="172" cy="11" r="4" fill="#ffffff"/>
-      <circle cx="172" cy="443" r="3.5" fill="#ffffff"/>
+      <circle cx="156" cy="11" r="4" fill="#ffffff"/>
+      <circle cx="156" cy="467" r="3.5" fill="#ffffff"/>
     </svg>`;
   }
 
   // Default: legend
-  return `<svg viewBox="0 0 344 452" fill="none">
+  return `<svg viewBox="0 0 312 476" fill="none">
     <defs>
-      <linearGradient id="legMetal" x1="0" y1="0" x2="344" y2="452" gradientUnits="userSpaceOnUse">
+      <linearGradient id="legMetal" x1="0" y1="0" x2="312" y2="476" gradientUnits="userSpaceOnUse">
         <stop offset="0%" stop-color="var(--c-light)"/>
         <stop offset="45%" stop-color="var(--c-accent)"/>
         <stop offset="100%" stop-color="var(--c-light)"/>
@@ -305,8 +381,8 @@ function getCardFrameSvg(frameId) {
     </defs>
     <path d="${outer}" stroke="url(#legMetal)" stroke-width="6" stroke-linejoin="round"/>
     <path d="${inner}" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" stroke-linejoin="round"/>
-    <polygon points="172,2 184,15 172,28 160,15" fill="var(--c-light)" stroke="#000" stroke-width="2"/>
-    <polygon points="172,7 178,15 172,23 166,15" fill="var(--c-accent)"/>
+    <polygon points="156,2 168,15 156,28 144,15" fill="var(--c-light)" stroke="#000" stroke-width="2"/>
+    <polygon points="156,7 162,15 156,23 150,15" fill="var(--c-accent)"/>
   </svg>`;
 }
 
@@ -384,6 +460,9 @@ function initCardBuilder() {
     customColor: document.querySelector("#cardCustomColor"),
     frameButtons: document.querySelector("#cardFrameButtons"),
     fxButtons: document.querySelector("#cardFxButtons"),
+    textColorSwatches: document.querySelector("#cardTextColorSwatches"),
+    customTextColor: document.querySelector("#cardCustomTextColor"),
+    fontButtons: document.querySelector("#cardFontButtons"),
     inputHltvRating: document.querySelector("#cardInputHltvRating"),
     inputOvr: document.querySelector("#cardInputOvr"),
     ovrAutoBtn: document.querySelector("#cardOvrAutoBtn"),
@@ -608,6 +687,49 @@ function initCardBuilder() {
     });
   }
 
+  function renderTextColorSwatches() {
+    if (!ui.textColorSwatches) return;
+    ui.textColorSwatches.innerHTML = "";
+    CARD_TEXT_COLOR_SWATCHES.forEach((sw) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      const isActive = (cardState.textColor || "").toLowerCase() === sw.hex.toLowerCase();
+      if (!sw.hex) {
+        btn.className = `cb-swatch cb-swatch--auto${isActive ? " cb-swatch--active" : ""}`;
+        btn.textContent = "АВТО";
+      } else {
+        btn.className = `cb-swatch${isActive ? " cb-swatch--active" : ""}`;
+        btn.style.background = sw.hex;
+      }
+      btn.title = sw.label;
+      btn.addEventListener("click", () => {
+        cardState.textColor = sw.hex;
+        if (sw.hex && ui.customTextColor) ui.customTextColor.value = sw.hex;
+        renderTextColorSwatches();
+        renderCardPreview();
+      });
+      ui.textColorSwatches.appendChild(btn);
+    });
+  }
+
+  function renderFontButtons() {
+    if (!ui.fontButtons) return;
+    ui.fontButtons.innerHTML = "";
+    CARD_FONT_LIST.forEach((f) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `cb-chip${cardState.font === f.id ? " cb-chip--active" : ""}`;
+      btn.style.fontFamily = f.stack;
+      btn.textContent = f.label;
+      btn.addEventListener("click", () => {
+        cardState.font = f.id;
+        renderFontButtons();
+        renderCardPreview();
+      });
+      ui.fontButtons.appendChild(btn);
+    });
+  }
+
   function renderStatControls() {
     ui.statsControls.innerHTML = "";
     CARD_STAT_DEFS.forEach((def) => {
@@ -669,6 +791,8 @@ function initCardBuilder() {
     renderSwatches();
     renderFrameButtons();
     renderFxButtons();
+    renderTextColorSwatches();
+    renderFontButtons();
     renderStatControls();
   }
 
@@ -704,11 +828,14 @@ function initCardBuilder() {
 
   function renderCardPreview() {
     const pal = getCardPalette(cardState.color);
+    const activeFont = CARD_FONT_LIST.find((f) => f.id === cardState.font) || CARD_FONT_LIST[0];
     ui.cardEl.style.setProperty("--c-accent", pal.hex);
     ui.cardEl.style.setProperty("--c-accent-rgb", pal.rgbStr);
     ui.cardEl.style.setProperty("--c-dark", pal.dark);
     ui.cardEl.style.setProperty("--c-mid", pal.mid);
     ui.cardEl.style.setProperty("--c-light", pal.light);
+    ui.cardEl.style.setProperty("--c-stat-color", cardState.textColor || pal.light);
+    ui.cardEl.style.setProperty("--c-font", activeFont.stack);
     ui.cardEl.style.setProperty("--avatar-zoom", String(cardState.avatarZoom));
 
     ui.cardEl.className = `dcard dcard--legend dcard--fx-${cardState.fx}`;
@@ -879,6 +1006,14 @@ function initCardBuilder() {
     renderCardPreview();
   });
 
+  if (ui.customTextColor) {
+    ui.customTextColor.addEventListener("input", () => {
+      cardState.textColor = ui.customTextColor.value;
+      renderTextColorSwatches();
+      renderCardPreview();
+    });
+  }
+
   ui.avatarFile.addEventListener("change", () => {
     if (ui.avatarFile.files && ui.avatarFile.files[0]) {
       loadAvatarFile(ui.avatarFile.files[0]);
@@ -1019,7 +1154,7 @@ function initCardBuilder() {
     const padX = (parseFloat(wrapStyle.paddingLeft) || 0) + (parseFloat(wrapStyle.paddingRight) || 0);
     const availableW = Math.max(0, ui.tiltWrap.clientWidth - padX);
     if (!availableW) return;
-    const scale = Math.min(1, Math.max(0.62, availableW / 344));
+    const scale = Math.min(1, Math.max(0.62, availableW / 312));
     ui.scaleBox.style.setProperty("--card-scale", scale.toFixed(4));
   }
 
@@ -1235,8 +1370,8 @@ function drawCanvasFlag(ctx, code, x, y, w, h) {
 }
 
 function exportCardToPng(avatarImgEl, hasAvatar, teamLogoEl, hasTeamLogo, cs2IconEl) {
-  const W = 688;
-  const H = 904;
+  const W = 624;
+  const H = 952;
   const canvas = document.createElement("canvas");
   canvas.width = W;
   canvas.height = H;
@@ -1244,7 +1379,9 @@ function exportCardToPng(avatarImgEl, hasAvatar, teamLogoEl, hasTeamLogo, cs2Ico
   if (!ctx) return;
 
   const pal = getCardPalette(cardState.color);
-  const fontFam = '"Tektur", "Roboto", "Segoe UI", sans-serif';
+  const activeFont = CARD_FONT_LIST.find((f) => f.id === cardState.font) || CARD_FONT_LIST[0];
+  const fontFam = activeFont.stack;
+  const statColor = cardState.textColor || pal.light;
 
   ctx.save();
   traceLegendShieldPath(ctx, W, H);
@@ -1403,6 +1540,93 @@ function exportCardToPng(avatarImgEl, hasAvatar, teamLogoEl, hasTeamLogo, cs2Ico
     slash.addColorStop(0.56, "transparent");
     ctx.fillStyle = slash;
     ctx.fillRect(0, 0, W, H);
+  } else if (cardState.fx === "tactical") {
+    // Dark tactical slate base overlay
+    const tacBg = ctx.createLinearGradient(0, 0, 0, H);
+    tacBg.addColorStop(0, "rgba(13, 21, 34, 0.72)");
+    tacBg.addColorStop(0.55, "rgba(16, 26, 42, 0.58)");
+    tacBg.addColorStop(1, "rgba(9, 15, 26, 0.85)");
+    ctx.fillStyle = tacBg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Carbon-fiber weave in upper half
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, W, H * 0.54);
+    ctx.clip();
+    const step = 16;
+    ctx.lineWidth = 6;
+    ctx.strokeStyle = "rgba(0, 0, 0, 0.42)";
+    for (let i = -H; i < W + H; i += step) {
+      ctx.beginPath(); ctx.moveTo(i, H); ctx.lineTo(i + H, 0); ctx.stroke();
+    }
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.045)";
+    for (let i = -H; i < W + H; i += step) {
+      ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i + H, H); ctx.stroke();
+    }
+    ctx.restore();
+
+    // Warm orange glow behind player + cool cyan glow top-right
+    const og = ctx.createRadialGradient(W * 0.58, H * 0.31, 10, W * 0.58, H * 0.31, W * 0.58);
+    og.addColorStop(0, "rgba(255, 148, 54, 0.36)");
+    og.addColorStop(0.55, "rgba(255, 123, 28, 0.12)");
+    og.addColorStop(1, "transparent");
+    ctx.fillStyle = og;
+    ctx.fillRect(0, 0, W, H);
+
+    const cg = ctx.createRadialGradient(W * 0.86, H * 0.14, 10, W * 0.86, H * 0.14, W * 0.45);
+    cg.addColorStop(0, "rgba(77, 195, 255, 0.22)");
+    cg.addColorStop(1, "transparent");
+    ctx.fillStyle = cg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Main sniper scope reticle behind player
+    ctx.save();
+    ctx.shadowColor = "rgba(255, 145, 45, 0.85)";
+    ctx.shadowBlur = 16;
+    ctx.strokeStyle = "rgba(255, 158, 66, 0.68)";
+    ctx.lineWidth = 4.4;
+    ctx.beginPath(); ctx.arc(364, 300, 128, 0, Math.PI * 2); ctx.stroke();
+    ctx.lineWidth = 2.2;
+    ctx.setLineDash([12, 10]);
+    ctx.beginPath(); ctx.arc(364, 300, 88, 0, Math.PI * 2); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.lineWidth = 3.2;
+    ctx.beginPath();
+    ctx.moveTo(364, 140); ctx.lineTo(364, 460);
+    ctx.moveTo(204, 300); ctx.lineTo(524, 300);
+    ctx.stroke();
+
+    // Secondary top-right precision reticle
+    ctx.strokeStyle = "rgba(255, 210, 125, 0.8)";
+    ctx.lineWidth = 3.2;
+    ctx.beginPath(); ctx.arc(472, 212, 48, 0, Math.PI * 2); ctx.stroke();
+    ctx.lineWidth = 2;
+    ctx.setLineDash([6, 6]);
+    ctx.beginPath(); ctx.arc(472, 212, 28, 0, Math.PI * 2); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.moveTo(472, 148); ctx.lineTo(472, 276);
+    ctx.moveTo(408, 212); ctx.lineTo(536, 212);
+    ctx.stroke();
+
+    // Diagonal orange & cyan laser slashes
+    ctx.strokeStyle = "rgba(255, 140, 43, 0.78)";
+    ctx.lineWidth = 4.8;
+    ctx.beginPath(); ctx.moveTo(20, 640); ctx.lineTo(220, 440); ctx.stroke();
+    ctx.strokeStyle = "rgba(255, 214, 153, 0.55)";
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(48, 656); ctx.lineTo(192, 512); ctx.stroke();
+    ctx.strokeStyle = "rgba(255, 140, 43, 0.55)";
+    ctx.lineWidth = 3.6;
+    ctx.beginPath(); ctx.moveTo(208, 910); ctx.lineTo(296, 816); ctx.stroke();
+
+    ctx.shadowColor = "rgba(77, 195, 255, 0.8)";
+    ctx.strokeStyle = "rgba(77, 195, 255, 0.58)";
+    ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(390, 192); ctx.lineTo(548, 44); ctx.stroke();
+    ctx.restore();
   } else if (cardState.fx === "holo") {
     ctx.save();
     ctx.globalCompositeOperation = "screen";
@@ -1466,28 +1690,29 @@ function exportCardToPng(avatarImgEl, hasAvatar, teamLogoEl, hasTeamLogo, cs2Ico
   // 5. Top-left metadata
   const roleInfo = CARD_ROLES[cardState.role] || CARD_ROLES.RIF;
   const roleText = cardState.statLang === "en" ? roleInfo.en : roleInfo.ua;
+  const metaX = 112;
 
   ctx.textAlign = "center";
-  ctx.font = `900 112px ${fontFam}`;
+  ctx.font = `900 104px ${fontFam}`;
   ctx.fillStyle = "rgba(0, 0, 0, 0.65)";
-  ctx.fillText(String(cardState.ovr), 132, 168 + 6);
-  ctx.fillStyle = pal.light;
-  ctx.fillText(String(cardState.ovr), 132, 168);
+  ctx.fillText(String(cardState.ovr), metaX, 162 + 6);
+  ctx.fillStyle = statColor;
+  ctx.fillText(String(cardState.ovr), metaX, 162);
 
-  ctx.font = `900 38px ${fontFam}`;
+  ctx.font = `900 34px ${fontFam}`;
   ctx.fillStyle = "rgba(0, 0, 0, 0.65)";
-  ctx.fillText(roleText, 132, 218 + 4);
+  ctx.fillText(roleText, metaX, 208 + 4);
   ctx.fillStyle = "#ffffff";
-  ctx.fillText(roleText, 132, 218);
+  ctx.fillText(roleText, metaX, 208);
 
-  let metaY = 238;
+  let metaY = 228;
   if (cardState.flag !== "NONE") {
-    drawCanvasFlag(ctx, cardState.flag, 88, metaY, 88, 56);
-    metaY += 74;
+    drawCanvasFlag(ctx, cardState.flag, metaX - 40, metaY, 80, 52);
+    metaY += 68;
   }
 
   if (hasTeamLogo && teamLogoEl && teamLogoEl.complete && teamLogoEl.naturalWidth > 0) {
-    const boxSize = 86;
+    const boxSize = 80;
     const lw = teamLogoEl.naturalWidth;
     const lh = teamLogoEl.naturalHeight;
     const scale = Math.min(boxSize / lw, boxSize / lh);
@@ -1497,28 +1722,28 @@ function exportCardToPng(avatarImgEl, hasAvatar, teamLogoEl, hasTeamLogo, cs2Ico
     ctx.shadowColor = "rgba(0,0,0,0.75)";
     ctx.shadowBlur = 10;
     ctx.shadowOffsetY = 4;
-    ctx.drawImage(teamLogoEl, 132 - dw / 2, metaY + (boxSize - dh) / 2, dw, dh);
+    ctx.drawImage(teamLogoEl, metaX - dw / 2, metaY + (boxSize - dh) / 2, dw, dh);
     ctx.restore();
   } else if (cardState.team.trim()) {
     const tagTxt = cardState.team.trim().toUpperCase();
-    ctx.font = `900 24px ${fontFam}`;
-    const tagW = Math.min(130, Math.max(92, ctx.measureText(tagTxt).width + 28));
+    ctx.font = `900 22px ${fontFam}`;
+    const tagW = Math.min(118, Math.max(84, ctx.measureText(tagTxt).width + 24));
     ctx.fillStyle = "rgba(0,0,0,0.45)";
     ctx.strokeStyle = `rgba(${pal.rgbStr}, 0.85)`;
     ctx.lineWidth = 3;
     ctx.beginPath();
-    ctx.roundRect(132 - tagW / 2, metaY, tagW, 44, 8);
+    ctx.roundRect(metaX - tagW / 2, metaY, tagW, 42, 8);
     ctx.fill();
     ctx.stroke();
     ctx.fillStyle = "#fff";
-    ctx.fillText(tagTxt, 132, metaY + 30);
+    ctx.fillText(tagTxt, metaX, metaY + 29);
   }
 
   // 6. Portrait (transparent background + soft bottom alpha fade)
-  const px = 266;
-  const py = 72;
-  const pw = 364;
-  const ph = 376;
+  const px = 224;
+  const py = 70;
+  const pw = 348;
+  const ph = 372;
 
   const portraitCanvas = document.createElement("canvas");
   portraitCanvas.width = pw;
@@ -1600,52 +1825,52 @@ function exportCardToPng(avatarImgEl, hasAvatar, teamLogoEl, hasTeamLogo, cs2Ico
   }
 
   // 8. Player Name
-  const nameY = 504;
+  const nameY = 514;
   ctx.strokeStyle = `rgba(${pal.rgbStr}, 0.6)`;
   ctx.lineWidth = 3;
   ctx.beginPath();
-  ctx.moveTo(68, nameY - 58);
-  ctx.lineTo(W - 68, nameY - 58);
-  ctx.moveTo(68, nameY + 22);
-  ctx.lineTo(W - 68, nameY + 22);
+  ctx.moveTo(52, nameY - 56);
+  ctx.lineTo(W - 52, nameY - 56);
+  ctx.moveTo(52, nameY + 22);
+  ctx.lineTo(W - 52, nameY + 22);
   ctx.stroke();
 
-  ctx.font = `900 64px ${fontFam}`;
+  ctx.font = `900 60px ${fontFam}`;
   ctx.textAlign = "center";
   ctx.fillStyle = "rgba(0, 0, 0, 0.72)";
   ctx.fillText((cardState.name.trim() || "PLAYER").toUpperCase(), W / 2, nameY + 6);
   ctx.fillStyle = "#ffffff";
   ctx.fillText((cardState.name.trim() || "PLAYER").toUpperCase(), W / 2, nameY);
 
-  // 9. Stats 2x3 (compact bottom half)
-  const divGrad = ctx.createLinearGradient(0, 548, 0, 732);
+  // 9. Stats 2x3
+  const divGrad = ctx.createLinearGradient(0, 560, 0, 766);
   divGrad.addColorStop(0, "transparent");
   divGrad.addColorStop(0.5, `rgba(${pal.rgbStr}, 0.85)`);
   divGrad.addColorStop(1, "transparent");
   ctx.strokeStyle = divGrad;
   ctx.lineWidth = 3;
   ctx.beginPath();
-  ctx.moveTo(W / 2, 548);
-  ctx.lineTo(W / 2, 732);
+  ctx.moveTo(W / 2, 560);
+  ctx.lineTo(W / 2, 766);
   ctx.stroke();
 
   CARD_STAT_DEFS.forEach((def, idx) => {
     const col = idx % 2;
     const row = Math.floor(idx / 2);
-    const cx = col === 0 ? W * 0.29 : W * 0.71;
-    const cy = 594 + row * 64;
+    const cx = col === 0 ? W * 0.28 : W * 0.72;
+    const cy = 612 + row * 68;
     const val = String(cardState.stats[def.key]);
     const lbl = cardState.statLang === "en" ? def.en : def.ua;
 
     ctx.textAlign = "right";
-    ctx.font = `900 52px ${fontFam}`;
+    ctx.font = `900 50px ${fontFam}`;
     ctx.fillStyle = "rgba(0, 0, 0, 0.65)";
     ctx.fillText(val, cx - 6, cy + 4);
-    ctx.fillStyle = pal.light;
+    ctx.fillStyle = statColor;
     ctx.fillText(val, cx - 6, cy);
 
     ctx.textAlign = "left";
-    ctx.font = `700 28px ${fontFam}`;
+    ctx.font = `700 26px ${fontFam}`;
     ctx.fillStyle = "rgba(242,236,255,0.78)";
     ctx.fillText(lbl, cx + 10, cy - 2);
   });
@@ -1655,12 +1880,12 @@ function exportCardToPng(avatarImgEl, hasAvatar, teamLogoEl, hasTeamLogo, cs2Ico
     ctx.textAlign = "center";
     ctx.font = `800 22px ${fontFam}`;
     ctx.fillStyle = pal.light;
-    ctx.fillText(cardState.footer.trim().toUpperCase(), W / 2, 768);
+    ctx.fillText(cardState.footer.trim().toUpperCase(), W / 2, 810);
   }
   if (cs2IconEl && cs2IconEl.complete && cs2IconEl.naturalWidth > 0) {
     const iconSize = 58;
     const ix = (W - iconSize) / 2;
-    const iy = 782;
+    const iy = 824;
     ctx.save();
     ctx.shadowColor = "rgba(0,0,0,0.85)";
     ctx.shadowBlur = 12;
@@ -1711,17 +1936,17 @@ function exportCardToPng(avatarImgEl, hasAvatar, teamLogoEl, hasTeamLogo, cs2Ico
 
 function traceOuterFrame2x(ctx) {
   ctx.beginPath();
-  ctx.moveTo(344, 12); ctx.lineTo(424, 38); ctx.lineTo(576, 48); ctx.lineTo(676, 92);
-  ctx.lineTo(676, 756); ctx.lineTo(532, 828); ctx.lineTo(344, 894); ctx.lineTo(156, 828);
-  ctx.lineTo(12, 756); ctx.lineTo(12, 92); ctx.lineTo(112, 48); ctx.lineTo(264, 38);
+  ctx.moveTo(312, 12); ctx.lineTo(386, 36); ctx.lineTo(524, 46); ctx.lineTo(612, 90);
+  ctx.lineTo(612, 802); ctx.lineTo(484, 876); ctx.lineTo(312, 942); ctx.lineTo(140, 876);
+  ctx.lineTo(12, 802); ctx.lineTo(12, 90); ctx.lineTo(100, 46); ctx.lineTo(238, 36);
   ctx.closePath();
 }
 
 function traceInnerFrame2x(ctx) {
   ctx.beginPath();
-  ctx.moveTo(344, 30); ctx.lineTo(418, 54); ctx.lineTo(566, 62); ctx.lineTo(660, 102);
-  ctx.lineTo(660, 746); ctx.lineTo(524, 812); ctx.lineTo(344, 874); ctx.lineTo(164, 812);
-  ctx.lineTo(28, 746); ctx.lineTo(28, 102); ctx.lineTo(122, 62); ctx.lineTo(270, 54);
+  ctx.moveTo(312, 30); ctx.lineTo(380, 52); ctx.lineTo(514, 60); ctx.lineTo(596, 100);
+  ctx.lineTo(596, 792); ctx.lineTo(476, 860); ctx.lineTo(312, 922); ctx.lineTo(148, 860);
+  ctx.lineTo(28, 792); ctx.lineTo(28, 100); ctx.lineTo(110, 60); ctx.lineTo(244, 52);
   ctx.closePath();
 }
 
@@ -1729,18 +1954,79 @@ function drawCanvasCardFrame(ctx, W, H, pal, frameId) {
   ctx.save();
   ctx.lineJoin = "round";
 
-  if (frameId === "double") {
+  if (frameId === "champion") {
+    const gOut = ctx.createLinearGradient(0, 0, W, H);
+    gOut.addColorStop(0, "#fff4c4");
+    gOut.addColorStop(0.22, "#e3b657");
+    gOut.addColorStop(0.48, "#8b6220");
+    gOut.addColorStop(0.74, "#f2cf7e");
+    gOut.addColorStop(1, "#b58330");
+
+    const gIn = ctx.createLinearGradient(W, 0, 0, H);
+    gIn.addColorStop(0, "#ffeaa0");
+    gIn.addColorStop(0.5, "#c49138");
+    gIn.addColorStop(1, "#fff1b8");
+
+    traceOuterFrame2x(ctx); ctx.strokeStyle = "#2b1b06"; ctx.lineWidth = 22; ctx.stroke();
+    traceOuterFrame2x(ctx); ctx.strokeStyle = gOut; ctx.lineWidth = 15; ctx.stroke();
+    traceInnerFrame2x(ctx); ctx.strokeStyle = gIn; ctx.lineWidth = 4; ctx.stroke();
+
+    // Ornate curved top crown accent
+    ctx.strokeStyle = "#fff3be";
+    ctx.lineWidth = 6;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(232, 38);
+    ctx.quadraticCurveTo(272, 48, 312, 10);
+    ctx.quadraticCurveTo(352, 48, 392, 38);
+    ctx.stroke();
+
+    // Upper shoulder metallic wings
+    ctx.fillStyle = gOut;
+    ctx.strokeStyle = "#2b1b06";
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(104, 50); ctx.lineTo(188, 30); ctx.lineTo(168, 46); ctx.lineTo(112, 62); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(520, 50); ctx.lineTo(436, 30); ctx.lineTo(456, 46); ctx.lineTo(512, 62); ctx.closePath(); ctx.fill(); ctx.stroke();
+
+    // Lower side armor flanges
+    ctx.beginPath(); ctx.moveTo(8, 592); ctx.lineTo(28, 612); ctx.lineTo(28, 740); ctx.lineTo(8, 760); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(616, 592); ctx.lineTo(596, 612); ctx.lineTo(596, 740); ctx.lineTo(616, 760); ctx.closePath(); ctx.fill(); ctx.stroke();
+
+    // Top tactical crosshair under peak
+    ctx.strokeStyle = "#ffb357";
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(312, 80, 19, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(312, 52); ctx.lineTo(312, 108);
+    ctx.moveTo(284, 80); ctx.lineTo(340, 80);
+    ctx.stroke();
+
+    // Tactical HUD ruler ticks
+    ctx.lineWidth = 2.4;
+    ctx.strokeStyle = "rgba(130, 190, 255, 0.45)";
+    for (let i = 0; i < 14; i += 1) {
+      const yy = 148 + i * 14;
+      const len = i % 3 === 0 ? 14 : 8;
+      ctx.beginPath(); ctx.moveTo(42, yy); ctx.lineTo(42 + len, yy); ctx.stroke();
+    }
+    ctx.strokeStyle = "rgba(255, 212, 130, 0.52)";
+    for (let i = 0; i < 14; i += 1) {
+      const yy = 532 + i * 14;
+      const len = i % 3 === 0 ? 14 : 8;
+      ctx.beginPath(); ctx.moveTo(582 - len, yy); ctx.lineTo(582, yy); ctx.stroke();
+    }
+  } else if (frameId === "double") {
     const g = ctx.createLinearGradient(0, 0, W, H);
     g.addColorStop(0, "#ffffff"); g.addColorStop(0.35, pal.hex); g.addColorStop(0.7, pal.light); g.addColorStop(1, "#ffffff");
     traceOuterFrame2x(ctx); ctx.strokeStyle = g; ctx.lineWidth = 14; ctx.stroke();
     traceInnerFrame2x(ctx); ctx.strokeStyle = pal.hex; ctx.lineWidth = 6; ctx.stroke();
     ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 5; ctx.lineCap = "round";
     ctx.beginPath();
-    ctx.moveTo(24, 220); ctx.lineTo(24, 108); ctx.lineTo(116, 68);
-    ctx.moveTo(664, 220); ctx.lineTo(664, 108); ctx.lineTo(572, 68);
-    ctx.moveTo(24, 636); ctx.lineTo(24, 744); ctx.lineTo(164, 810);
-    ctx.moveTo(664, 636); ctx.lineTo(664, 744); ctx.lineTo(524, 810);
-    ctx.moveTo(300, 48); ctx.lineTo(344, 22); ctx.lineTo(388, 48);
+    ctx.moveTo(24, 224); ctx.lineTo(24, 106); ctx.lineTo(106, 66);
+    ctx.moveTo(600, 224); ctx.lineTo(600, 106); ctx.lineTo(518, 66);
+    ctx.moveTo(24, 676); ctx.lineTo(24, 790); ctx.lineTo(148, 858);
+    ctx.moveTo(600, 676); ctx.lineTo(600, 790); ctx.lineTo(476, 858);
+    ctx.moveTo(270, 48); ctx.lineTo(312, 22); ctx.lineTo(354, 48);
     ctx.stroke();
   } else if (frameId === "crown") {
     const g = ctx.createLinearGradient(0, 0, W, H);
@@ -1748,15 +2034,15 @@ function drawCanvasCardFrame(ctx, W, H, pal, frameId) {
     traceOuterFrame2x(ctx); ctx.strokeStyle = g; ctx.lineWidth = 13; ctx.stroke();
     traceInnerFrame2x(ctx); ctx.strokeStyle = "rgba(255,244,184,0.55)"; ctx.lineWidth = 3.6; ctx.stroke();
     ctx.beginPath();
-    ctx.moveTo(296, 52); ctx.lineTo(308, 20); ctx.lineTo(328, 38); ctx.lineTo(344, 8);
-    ctx.lineTo(360, 38); ctx.lineTo(380, 20); ctx.lineTo(392, 52); ctx.closePath();
+    ctx.moveTo(266, 52); ctx.lineTo(278, 20); ctx.lineTo(296, 38); ctx.lineTo(312, 8);
+    ctx.lineTo(328, 38); ctx.lineTo(346, 20); ctx.lineTo(358, 52); ctx.closePath();
     ctx.fillStyle = pal.light; ctx.fill(); ctx.strokeStyle = "#000"; ctx.lineWidth = 4; ctx.stroke();
     ctx.strokeStyle = pal.light; ctx.lineWidth = 6;
     ctx.beginPath();
-    ctx.moveTo(12, 252); ctx.lineTo(36, 276); ctx.lineTo(36, 420); ctx.lineTo(12, 444);
-    ctx.moveTo(676, 252); ctx.lineTo(652, 276); ctx.lineTo(652, 420); ctx.lineTo(676, 444);
+    ctx.moveTo(12, 260); ctx.lineTo(34, 284); ctx.lineTo(34, 440); ctx.lineTo(12, 464);
+    ctx.moveTo(612, 260); ctx.lineTo(590, 284); ctx.lineTo(590, 440); ctx.lineTo(612, 464);
     ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(344, 856); ctx.lineTo(364, 876); ctx.lineTo(344, 896); ctx.lineTo(324, 876); ctx.closePath();
+    ctx.beginPath(); ctx.moveTo(312, 902); ctx.lineTo(330, 922); ctx.lineTo(312, 942); ctx.lineTo(294, 922); ctx.closePath();
     ctx.fillStyle = pal.light; ctx.fill(); ctx.strokeStyle = "#000"; ctx.lineWidth = 3.6; ctx.stroke();
   } else if (frameId === "cyber") {
     const g = ctx.createLinearGradient(0, 0, W, H);
@@ -1767,13 +2053,13 @@ function drawCanvasCardFrame(ctx, W, H, pal, frameId) {
     traceInnerFrame2x(ctx); ctx.strokeStyle = "rgba(255,255,255,0.4)"; ctx.lineWidth = 3; ctx.stroke();
     ctx.setLineDash([]);
     ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 8;
-    ctx.beginPath(); ctx.moveTo(268, 40); ctx.lineTo(344, 16); ctx.lineTo(420, 40); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(280, 864); ctx.lineTo(344, 888); ctx.lineTo(408, 864); ctx.lineWidth = 7; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(240, 40); ctx.lineTo(312, 16); ctx.lineTo(384, 40); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(252, 912); ctx.lineTo(312, 936); ctx.lineTo(372, 912); ctx.lineWidth = 7; ctx.stroke();
     ctx.strokeStyle = pal.light; ctx.lineWidth = 6;
     ctx.beginPath();
-    [308, 332, 356].forEach((yy) => {
-      ctx.moveTo(16, yy); ctx.lineTo(36, yy);
-      ctx.moveTo(672, yy); ctx.lineTo(652, yy);
+    [320, 344, 368].forEach((yy) => {
+      ctx.moveTo(16, yy); ctx.lineTo(34, yy);
+      ctx.moveTo(608, yy); ctx.lineTo(590, yy);
     });
     ctx.stroke();
   } else if (frameId === "gold") {
@@ -1781,25 +2067,25 @@ function drawCanvasCardFrame(ctx, W, H, pal, frameId) {
     g.addColorStop(0, "#fff6c2"); g.addColorStop(0.3, "#ffd000"); g.addColorStop(0.65, "#d48806"); g.addColorStop(1, "#fff6c2");
     traceOuterFrame2x(ctx); ctx.strokeStyle = g; ctx.lineWidth = 16; ctx.stroke();
     traceInnerFrame2x(ctx); ctx.strokeStyle = "#fff6c2"; ctx.lineWidth = 4; ctx.stroke();
-    ctx.beginPath(); ctx.arc(344, 28, 14, 0, Math.PI * 2); ctx.fillStyle = "#ffd000"; ctx.fill(); ctx.strokeStyle = "#000"; ctx.lineWidth = 4; ctx.stroke();
-    ctx.beginPath(); ctx.arc(344, 28, 6, 0, Math.PI * 2); ctx.fillStyle = "#ffffff"; ctx.fill();
+    ctx.beginPath(); ctx.arc(312, 28, 14, 0, Math.PI * 2); ctx.fillStyle = "#ffd000"; ctx.fill(); ctx.strokeStyle = "#000"; ctx.lineWidth = 4; ctx.stroke();
+    ctx.beginPath(); ctx.arc(312, 28, 6, 0, Math.PI * 2); ctx.fillStyle = "#ffffff"; ctx.fill();
     ctx.fillStyle = "#fff6c2";
-    [[28, 104], [660, 104], [28, 744], [660, 744]].forEach(([cx, cy]) => {
+    [[28, 102], [596, 102], [28, 790], [596, 790]].forEach(([cx, cy]) => {
       ctx.beginPath(); ctx.arc(cx, cy, 8, 0, Math.PI * 2); ctx.fill();
     });
   } else if (frameId === "minimal") {
     traceOuterFrame2x(ctx); ctx.strokeStyle = pal.light; ctx.lineWidth = 7; ctx.stroke();
     ctx.fillStyle = "#ffffff";
-    ctx.beginPath(); ctx.arc(344, 22, 8, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.arc(344, 886, 7, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(312, 22, 8, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(312, 934, 7, 0, Math.PI * 2); ctx.fill();
   } else {
     const g = ctx.createLinearGradient(0, 0, W, H);
     g.addColorStop(0, pal.light); g.addColorStop(0.45, pal.hex); g.addColorStop(1, pal.light);
     traceOuterFrame2x(ctx); ctx.strokeStyle = g; ctx.lineWidth = 12; ctx.stroke();
     traceInnerFrame2x(ctx); ctx.strokeStyle = "rgba(255,255,255,0.45)"; ctx.lineWidth = 3; ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(344, 4); ctx.lineTo(368, 30); ctx.lineTo(344, 56); ctx.lineTo(320, 30); ctx.closePath();
+    ctx.beginPath(); ctx.moveTo(312, 4); ctx.lineTo(336, 30); ctx.lineTo(312, 56); ctx.lineTo(288, 30); ctx.closePath();
     ctx.fillStyle = pal.light; ctx.fill(); ctx.strokeStyle = "#000"; ctx.lineWidth = 4; ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(344, 14); ctx.lineTo(356, 30); ctx.lineTo(344, 46); ctx.lineTo(332, 30); ctx.closePath();
+    ctx.beginPath(); ctx.moveTo(312, 14); ctx.lineTo(324, 30); ctx.lineTo(312, 46); ctx.lineTo(300, 30); ctx.closePath();
     ctx.fillStyle = pal.hex; ctx.fill();
   }
 
