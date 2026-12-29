@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#090d1c">
-  <title>DOTA CARDS — Collector Card Studio</title>
-  <link rel="icon" type="image/png" href="./assets/dota_icon.png">
+  <title>CS2 CARDS — Collector Card Studio</title>
+  <link rel="icon" type="image/png" href="./assets/cs2_icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@700;900&family=Tektur:wght@600;700;800;900&display=swap" rel="stylesheet">
@@ -14,13 +14,13 @@
 <body>
   <header class="topbar">
     <div class="topbar__brand">
-      <img class="topbar__icon" src="./assets/dota_icon.png" alt="Dota 2">
+      <img class="topbar__icon topbar__icon--cs2" src="./assets/cs2_icon.png" alt="CS2">
       <div class="topbar__titles">
-        <strong class="topbar__title">DOTA CARDS</strong>
-        <span class="topbar__sub">COLLECTOR CARD STUDIO</span>
+        <strong class="topbar__title">CS2 CARDS</strong>
+        <span class="topbar__sub">HLTV · FIFA STYLE STUDIO</span>
       </div>
     </div>
-    <div class="topbar__tag">DOTA 2 LEGEND EDITION</div>
+    <div class="topbar__tag">COUNTER-STRIKE 2 EDITION</div>
   </header>
 
   <main class="app-shell">
@@ -28,60 +28,60 @@
       <section class="cards-stage">
         <div class="cards-stage__head">
           <span class="cards-stage__kicker">ПРЕВ'Ю КАРТОЧКИ</span>
-          <span id="cardStyleCaption" class="cards-stage__meta">DOTA 2 LEGEND</span>
+          <span id="cardStyleCaption" class="cards-stage__meta">CS2 PRO CARD</span>
         </div>
 
         <div class="card-tilt-wrap" id="cardTiltWrap">
           <div class="card-scale-box" id="cardScaleBox">
             <div class="card-scale-inner" id="cardScaleInner">
-              <div id="dotaCard" class="dcard dcard--legend dcard--fx-galaxy" data-style="legend" data-fx="galaxy">
-            <div class="dcard__outer-glow" aria-hidden="true"></div>
-            <div class="dcard__shell">
-              <div class="dcard__bg" aria-hidden="true"></div>
-              <div id="cardWatermark" class="dcard__watermark" aria-hidden="true"></div>
-              <div class="dcard__fx" aria-hidden="true"></div>
-              <div class="dcard__emblem" aria-hidden="true"></div>
-              <div class="dcard__frame-svg" id="cardFrameSvg" aria-hidden="true"></div>
-              <div class="dcard__glare" aria-hidden="true"></div>
+              <div id="dotaCard" class="dcard dcard--legend dcard--fx-carbon" data-style="legend" data-fx="carbon">
+                <div class="dcard__outer-glow" aria-hidden="true"></div>
+                <div class="dcard__shell">
+                  <div class="dcard__bg" aria-hidden="true"></div>
+                  <div id="cardWatermark" class="dcard__watermark" aria-hidden="true"></div>
+                  <div class="dcard__fx" aria-hidden="true"></div>
+                  <div class="dcard__emblem" aria-hidden="true"></div>
+                  <div class="dcard__frame-svg" id="cardFrameSvg" aria-hidden="true"></div>
+                  <div class="dcard__glare" aria-hidden="true"></div>
 
-              <div class="dcard__content">
-                <div class="dcard__top">
-                  <div class="dcard__meta-col">
-                    <span id="cardOvr" class="dcard__ovr">98</span>
-                    <span id="cardPos" class="dcard__pos">POS 1</span>
-                    <span id="cardFlag" class="dcard__flag" aria-hidden="true"></span>
-                    <span id="cardTeamLogoWrap" class="dcard__team-logo-wrap">
-                      <img id="cardTeamLogo" class="dcard__team-logo" src="./assets/teams/teamspirit_icon.webp" alt="Team logo">
-                    </span>
-                    <span id="cardTeam" class="dcard__team" hidden>TS</span>
-                  </div>
+                  <div class="dcard__content">
+                    <div class="dcard__top">
+                      <div class="dcard__meta-col">
+                        <span id="cardOvr" class="dcard__ovr">85</span>
+                        <span id="cardPos" class="dcard__pos">AWP</span>
+                        <span id="cardFlag" class="dcard__flag" aria-hidden="true"></span>
+                        <span id="cardTeamLogoWrap" class="dcard__team-logo-wrap" hidden>
+                          <img id="cardTeamLogo" class="dcard__team-logo" alt="Team logo">
+                        </span>
+                        <span id="cardTeam" class="dcard__team">FURIA</span>
+                      </div>
 
-                  <div class="dcard__portrait-col">
-                    <div id="cardPortraitWrap" class="dcard__portrait-wrap">
-                      <img id="cardAvatarImg" class="dcard__avatar" src="./assets/players/yatoro.png" alt="Player avatar">
-                      <div id="cardAvatarFallback" class="dcard__avatar-fallback" hidden>
-                        <span id="cardAvatarInitials" class="dcard__avatar-initials">YA</span>
+                      <div class="dcard__portrait-col">
+                        <div id="cardPortraitWrap" class="dcard__portrait-wrap">
+                          <img id="cardAvatarImg" class="dcard__avatar" src="./assets/players/fallen.png" alt="Player avatar">
+                          <div id="cardAvatarFallback" class="dcard__avatar-fallback" hidden>
+                            <span id="cardAvatarInitials" class="dcard__avatar-initials">FA</span>
+                          </div>
+                        </div>
+                        <div id="cardBadge" class="dcard__badge">PROFESSOR · IGL</div>
                       </div>
                     </div>
-                    <div id="cardBadge" class="dcard__badge">AEGIS CHAMPION</div>
+
+                    <div class="dcard__name-wrap">
+                      <span id="cardName" class="dcard__name">FALLEN</span>
+                    </div>
+
+                    <div id="cardStatsGrid" class="dcard__stats"></div>
+
+                    <div class="dcard__footer">
+                      <span id="cardFooterText" class="dcard__footer-text">FURIA ESPORTS</span>
+                      <span class="dcard__footer-mark" aria-hidden="true">
+                        <img id="cardCs2Icon" class="dcard__dota-icon dcard__cs2-icon" src="./assets/cs2_icon.png" alt="CS2">
+                      </span>
+                    </div>
                   </div>
                 </div>
-
-                <div class="dcard__name-wrap">
-                  <span id="cardName" class="dcard__name">YATORO</span>
-                </div>
-
-                <div id="cardStatsGrid" class="dcard__stats"></div>
-
-                <div class="dcard__footer">
-                  <span id="cardFooterText" class="dcard__footer-text">TEAM SPIRIT</span>
-                  <span class="dcard__footer-mark" aria-hidden="true">
-                    <img id="cardDotaIcon" class="dcard__dota-icon" src="./assets/dota_icon.png" alt="Dota 2">
-                  </span>
-                </div>
               </div>
-            </div>
-          </div>
             </div>
           </div>
         </div>
@@ -98,9 +98,14 @@
       <section class="cards-builder">
         <div class="cb-block">
           <div class="cb-block__head">
-            <h3>1. Гравець (Пресети або свій)</h3>
+            <h3>1. Гравець (Пресети CS2 або свій)</h3>
+            <span id="cardTeamsHint" class="cb-head-hint">data/teams.json</span>
           </div>
-          <div class="cb-presets-label">PRO ГРАВЦІ</div>
+          <div class="cb-search-wrap">
+            <input id="cardTeamSearch" class="cb-search-input" type="search" placeholder="🔍 Пошук команди або гравця..." autocomplete="off">
+          </div>
+          <div id="cardTeamTabs" class="cb-team-logos-row"></div>
+          <div class="cb-presets-label">ГРАВЦІ</div>
           <div id="cardProPresets" class="cb-chip-row"></div>
         </div>
 
@@ -111,56 +116,86 @@
           <div class="cb-form-grid">
             <label class="cb-field">
               <span>Нікнейм</span>
-              <input id="cardInputName" type="text" maxlength="16" value="YATORO" placeholder="Впиши нік">
+              <input id="cardInputName" type="text" maxlength="16" value="FALLEN" placeholder="Впиши нік">
             </label>
             <label class="cb-field">
               <span>Тег команди</span>
-              <input id="cardInputTeam" type="text" maxlength="6" value="TS" placeholder="TS / NAVI">
+              <input id="cardInputTeam" type="text" maxlength="8" value="FURIA" placeholder="FURIA / NAVI">
             </label>
             <label class="cb-field">
               <span>Бейдж / Титул</span>
-              <input id="cardInputBadge" type="text" maxlength="20" value="AEGIS CHAMPION" placeholder="AEGIS CHAMPION">
+              <input id="cardInputBadge" type="text" maxlength="20" value="PROFESSOR · IGL" placeholder="MAJOR MVP">
             </label>
             <label class="cb-field">
               <span>Нижній підпис</span>
-              <input id="cardInputFooter" type="text" maxlength="18" value="TEAM SPIRIT" placeholder="TEAM SPIRIT">
+              <input id="cardInputFooter" type="text" maxlength="20" value="FURIA ESPORTS" placeholder="FURIA ESPORTS">
             </label>
           </div>
 
           <div class="cb-row-split">
             <div class="cb-subblock">
-              <span class="cb-mini-label">Позиція</span>
+              <span class="cb-mini-label">Роль у CS2</span>
               <div id="cardPosButtons" class="cb-pos-row">
-                <button class="cb-pos-btn cb-pos-btn--active" type="button" data-pos="1">1 · КЕР</button>
-                <button class="cb-pos-btn" type="button" data-pos="2">2 · МІД</button>
-                <button class="cb-pos-btn" type="button" data-pos="3">3 · ОФЛ</button>
-                <button class="cb-pos-btn" type="button" data-pos="4">4 · САП</button>
-                <button class="cb-pos-btn" type="button" data-pos="5">5 · САП</button>
+                <button class="cb-pos-btn" type="button" data-role="RIF">RIF</button>
+                <button class="cb-pos-btn cb-pos-btn--active" type="button" data-role="AWP">AWP</button>
+                <button class="cb-pos-btn" type="button" data-role="IGL">IGL</button>
+                <button class="cb-pos-btn" type="button" data-role="ENT">ENT</button>
+                <button class="cb-pos-btn" type="button" data-role="LRK">LRK</button>
               </div>
             </div>
             <div class="cb-subblock cb-subblock--narrow">
               <span class="cb-mini-label">Прапор</span>
               <select id="cardInputFlag" class="cb-select">
-                <option value="UA" selected>UA — Україна</option>
+                <option value="UA">UA — Україна</option>
+                <option value="BR" selected>BR — Бразилія</option>
                 <option value="PL">PL — Польща</option>
-                <option value="EU">EU — Європа</option>
+                <option value="FR">FR — Франція</option>
+                <option value="DK">DK — Данія</option>
+                <option value="DE">DE — Німеччина</option>
+                <option value="SE">SE — Швеція</option>
+                <option value="NO">NO — Норвегія</option>
+                <option value="FI">FI — Фінляндія</option>
+                <option value="KZ">KZ — Казахстан</option>
+                <option value="LV">LV — Латвія</option>
+                <option value="LT">LT — Литва</option>
+                <option value="EE">EE — Естонія</option>
+                <option value="GB">GB — Велика Британія</option>
+                <option value="NL">NL — Нідерланди</option>
+                <option value="BE">BE — Бельгія</option>
+                <option value="ES">ES — Іспанія</option>
+                <option value="PT">PT — Португалія</option>
+                <option value="CZ">CZ — Чехія</option>
+                <option value="SK">SK — Словаччина</option>
+                <option value="HU">HU — Угорщина</option>
+                <option value="RO">RO — Румунія</option>
+                <option value="BG">BG — Болгарія</option>
+                <option value="RS">RS — Сербія</option>
+                <option value="BA">BA — Боснія і Герцеговина</option>
+                <option value="TR">TR — Туреччина</option>
+                <option value="IL">IL — Ізраїль</option>
                 <option value="US">US — США</option>
+                <option value="CA">CA — Канада</option>
+                <option value="AR">AR — Аргентина</option>
+                <option value="AU">AU — Австралія</option>
+                <option value="MN">MN — Монголія</option>
+                <option value="CN">CN — Китай</option>
+                <option value="EU">EU — Європа</option>
                 <option value="NONE">Без прапора</option>
               </select>
             </div>
             <div class="cb-subblock cb-subblock--narrow">
               <span class="cb-mini-label">Лого команди</span>
               <select id="cardInputTeamLogo" class="cb-select">
-                <option value="teamspirit" selected>Team Spirit</option>
-                <option value="navi">NAVI</option>
-                <option value="none">Без лого (тег)</option>
+                <option value="none" selected>Без лого (тег)</option>
               </select>
             </div>
           </div>
 
           <div class="cb-avatar-bar">
-            <label class="cb-upload-btn" for="cardAvatarFile">📁 Завантажити аватарку</label>
+            <label class="cb-upload-btn" for="cardAvatarFile">📁 Фото гравця</label>
             <input id="cardAvatarFile" class="sr-only" type="file" accept="image/*">
+            <label class="cb-mini-btn cb-upload-mini" for="cardTeamLogoFile">🛡️ Лого</label>
+            <input id="cardTeamLogoFile" class="sr-only" type="file" accept="image/*">
             <label class="cb-zoom-ctrl">
               <span>Масштаб</span>
               <input id="cardAvatarZoom" type="range" min="1" max="1.8" step="0.02" value="1">
@@ -171,30 +206,53 @@
 
         <div class="cb-block">
           <div class="cb-block__head">
-            <h3>3. Колір та ефект фону</h3>
+            <h3>3. Колір, ободок та ефект фону</h3>
           </div>
           <div class="cb-color-row">
             <div id="cardColorSwatches" class="cb-swatches"></div>
             <label class="cb-color-picker" title="Вибрати свій колір">
               <span>Свій</span>
-              <input id="cardCustomColor" type="color" value="#b85cff">
+              <input id="cardCustomColor" type="color" value="#ff8c1a">
             </label>
           </div>
-          <div id="cardFxButtons" class="cb-chip-row cb-chip-row--fx"></div>
+          <div class="cb-presets-label">ОБОДОК КАРТКИ</div>
+          <div id="cardFrameButtons" class="cb-chip-row"></div>
+          <div class="cb-presets-label">ЕФЕКТ ФОНУ</div>
+          <div id="cardFxButtons" class="cb-chip-row"></div>
         </div>
 
         <div class="cb-block">
           <div class="cb-block__head">
-            <h3>4. Стати та Рейтинг</h3>
+            <h3>4. Стати (FIFA 0–99) & HLTV 3.0</h3>
             <div class="cb-stats-tools">
+              <label class="cb-ovr-box cb-ovr-box--hltv" title="HLTV Rating 3.0 автоматично переводиться в FIFA OVR">
+                <span>HLTV</span>
+                <input id="cardInputHltvRating" type="number" min="0.50" max="1.60" step="0.01" value="1.09">
+              </label>
               <label class="cb-ovr-box">
                 <span>OVR</span>
-                <input id="cardInputOvr" type="number" min="1" max="99" value="98">
+                <input id="cardInputOvr" type="number" min="1" max="99" value="85">
               </label>
-              <button id="cardOvrAutoBtn" class="cb-mini-btn" type="button" title="Рахувати рейтинг автоматично">Авто</button>
-              <button id="cardStatLangBtn" class="cb-mini-btn" type="button" title="Перемкнути мову статів">UA / en</button>
+              <button id="cardOvrAutoBtn" class="cb-mini-btn" type="button" title="Рахувати рейтинг автоматично зі статів">Авто</button>
+              <button id="cardStatLangBtn" class="cb-mini-btn" type="button" title="Перемкнути мову статів">ua / EN</button>
             </div>
           </div>
+
+          <details class="cb-hltv-conv">
+            <summary>⚡ Конвертувати сирі HLTV стати (0–100) у формат FIFA</summary>
+            <div class="cb-hltv-conv__body">
+              <div class="cb-hltv-conv__grid">
+                <label class="cb-field"><span>Firepower</span><input id="hltvRawFir" type="number" min="0" max="100" value="62"></label>
+                <label class="cb-field"><span>Entrying</span><input id="hltvRawEnt" type="number" min="0" max="100" value="52"></label>
+                <label class="cb-field"><span>Trading</span><input id="hltvRawTrd" type="number" min="0" max="100" value="16"></label>
+                <label class="cb-field"><span>Opening</span><input id="hltvRawOpn" type="number" min="0" max="100" value="90"></label>
+                <label class="cb-field"><span>Closing</span><input id="hltvRawCls" type="number" min="0" max="100" value="18"></label>
+                <label class="cb-field"><span>Utility</span><input id="hltvRawUtl" type="number" min="0" max="100" value="63"></label>
+              </div>
+              <button id="hltvConvertBtn" class="cb-upload-btn cb-hltv-conv__btn" type="button">Перевести у FIFA 0–99</button>
+            </div>
+          </details>
+
           <div id="cardStatsControls" class="cb-stats-grid"></div>
         </div>
       </section>
