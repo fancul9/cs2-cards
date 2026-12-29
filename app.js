@@ -152,8 +152,8 @@ const cardState = {
   color: "#ff8c1a",
   textColor: "",
   font: "tektur",
-  frame: "legend",
-  fx: "carbon",
+  frame: "champion",
+  fx: "tactical",
   statLang: "en",
   autoOvr: false,
   rating: 1.09,
@@ -805,8 +805,7 @@ function initCardBuilder() {
     cardState.flag = preset.flag || "EU";
     cardState.badge = preset.badge || "CS2 PRO";
     cardState.footer = preset.footer || preset.teamName || "COUNTER-STRIKE 2";
-    cardState.color = preset.color || "#e88a2e";
-    cardState.fx = preset.fx || "carbon";
+    cardState.color = preset.color || "#ff8c1a";
     cardState.statLang = preset.statLang || "en";
     cardState.avatarSrc = preset.avatar || "";
     cardState.avatarZoom = 1;
@@ -1185,6 +1184,14 @@ function initCardBuilder() {
     }
   }
 
+  function pickRandomPlayer() {
+    const all = getAllPlayers();
+    if (!all.length) return null;
+    const withAvatar = all.filter((p) => Boolean(p.avatar));
+    const pool = withAvatar.length ? withAvatar : all;
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
+
   // Load external data/teams.json if served over HTTP
   fetch("./data/teams.json", { cache: "no-store" })
     .then((res) => (res.ok ? res.json() : null))
@@ -1197,10 +1204,11 @@ function initCardBuilder() {
         }
         renderTeamTabs();
         renderTeamLogoOptions();
-        renderPresetButtons();
-        const firstPlayer = getAllPlayers()[0];
-        if (firstPlayer && cardState.presetId === firstPlayer.id) {
-          applyPreset(firstPlayer);
+        const randomPlayer = pickRandomPlayer();
+        if (randomPlayer) {
+          applyPreset(randomPlayer);
+        } else {
+          renderPresetButtons();
         }
       }
     })
@@ -1208,10 +1216,15 @@ function initCardBuilder() {
       // Fallback to built-in DEFAULT_TEAMS_DATA when opened via file://
     });
 
-  syncInputsFromState();
+  const initialPlayer = pickRandomPlayer();
+  if (initialPlayer) {
+    applyPreset(initialPlayer);
+  } else {
+    syncInputsFromState();
+    renderPresetButtons();
+    renderCardPreview();
+  }
   renderTeamTabs();
-  renderPresetButtons();
-  renderCardPreview();
 }
 
 function traceLegendShieldPath(ctx, W, H) {
