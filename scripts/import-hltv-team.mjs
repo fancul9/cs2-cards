@@ -141,7 +141,7 @@ async function copyOrDownloadImage(url, destBasePath, htmlDir = ROOT_DIR) {
   return "./" + path.relative(ROOT_DIR, finalPath).replace(/\\/g, "/");
 }
 
-async function cropBottomPercent(filePath, removeRatio = 0.4) {
+async function cropBottomPercent(filePath, removeRatio = 0.3) {
   if (!filePath || process.platform !== "win32") return;
   const ext = path.extname(filePath).toLowerCase();
   if (ext !== ".png" && ext !== ".jpg" && ext !== ".jpeg") return;
@@ -386,7 +386,7 @@ HLTV Team -> CS2 Cards Importer
     if (p.bodyshotUrl) {
       localAvatarPath = await copyOrDownloadImage(p.bodyshotUrl, avatarDestBase, htmlDir);
       if (localAvatarPath) {
-        await cropBottomPercent(path.resolve(ROOT_DIR, localAvatarPath), 0.4);
+        await cropBottomPercent(path.resolve(ROOT_DIR, localAvatarPath), 0.3);
       }
     }
     if (!localAvatarPath) {
@@ -422,7 +422,7 @@ HLTV Team -> CS2 Cards Importer
       teamLogo: localLogoPath,
       role,
       flag: p.flag,
-      badge: `${teamTag} ROSTER`,
+      badge: "",
       footer: teamName.toUpperCase(),
       color: "#e88a2e",
       fx: "carbon",

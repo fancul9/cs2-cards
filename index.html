@@ -38,7 +38,6 @@
                 <div class="dcard__outer-glow" aria-hidden="true"></div>
                 <div class="dcard__shell">
                   <div class="dcard__bg" aria-hidden="true"></div>
-                  <div id="cardWatermark" class="dcard__watermark" aria-hidden="true"></div>
                   <div class="dcard__fx" aria-hidden="true"></div>
                   <div class="dcard__emblem" aria-hidden="true"></div>
                   <div class="dcard__frame-svg" id="cardFrameSvg" aria-hidden="true"></div>
@@ -63,7 +62,7 @@
                             <span id="cardAvatarInitials" class="dcard__avatar-initials">FA</span>
                           </div>
                         </div>
-                        <div id="cardBadge" class="dcard__badge">PROFESSOR · IGL</div>
+                        <div id="cardBadge" class="dcard__badge"></div>
                       </div>
                     </div>
 
@@ -124,7 +123,7 @@
             </label>
             <label class="cb-field">
               <span>Бейдж / Титул</span>
-              <input id="cardInputBadge" type="text" maxlength="20" value="PROFESSOR · IGL" placeholder="MAJOR MVP">
+              <input id="cardInputBadge" type="text" maxlength="20" value="" placeholder="MAJOR MVP">
             </label>
             <label class="cb-field">
               <span>Нижній підпис</span>
@@ -215,7 +214,7 @@
               <input id="cardCustomColor" type="color" value="#ff8c1a">
             </label>
           </div>
-          <div class="cb-presets-label">ОБОДОК КАРТКИ</div>
+          <div class="cb-presets-label">КОЛІР ТА СТИЛЬ ОБОДКА</div>
           <div id="cardFrameButtons" class="cb-chip-row"></div>
           <div class="cb-presets-label">ЕФЕКТ ФОНУ</div>
           <div id="cardFxButtons" class="cb-chip-row"></div>
@@ -229,6 +228,8 @@
           </div>
           <div class="cb-presets-label">ШРИФТ КАРТКИ</div>
           <div id="cardFontButtons" class="cb-chip-row"></div>
+          <div class="cb-presets-label">ЕФЕКТ ТЕКСТУ</div>
+          <div id="cardTextFxButtons" class="cb-chip-row"></div>
         </div>
 
         <div class="cb-block">
