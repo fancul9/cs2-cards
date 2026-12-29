@@ -35,11 +35,17 @@ const CARD_STAT_DEFS = [
   { key: "fight", ua: "БІЙ", uaFull: "Бійки", en: "CLT", enFull: "Clutch" }
 ];
 
+const CARD_TEAM_LOGOS = {
+  teamspirit: "./assets/teams/teamspirit_icon.webp",
+  navi: "./assets/teams/natusvincere_icon.png"
+};
+
 const CARD_PRO_PRESETS = [
   {
     id: "yatoro",
     name: "YATORO",
     team: "TS",
+    teamLogo: "teamspirit",
     pos: 1,
     flag: "UA",
     badge: "AEGIS CHAMPION",
@@ -47,7 +53,7 @@ const CARD_PRO_PRESETS = [
     color: "#b85cff",
     fx: "galaxy",
     statLang: "en",
-    avatar: "./assets/players/yatoro.jpg",
+    avatar: "./assets/players/yatoro.png",
     ovr: 98,
     stats: { farm: 97, gold: 99, dmg: 98, kda: 96, push: 95, fight: 98 }
   },
@@ -55,6 +61,7 @@ const CARD_PRO_PRESETS = [
     id: "niku",
     name: "NIKU",
     team: "NAVI",
+    teamLogo: "navi",
     pos: 2,
     flag: "UA",
     badge: "NAVI MIDLANER",
@@ -62,7 +69,7 @@ const CARD_PRO_PRESETS = [
     color: "#f2c12e",
     fx: "energy",
     statLang: "en",
-    avatar: "./assets/players/niku.jpg",
+    avatar: "./assets/players/niku.webp",
     ovr: 93,
     stats: { farm: 92, gold: 91, dmg: 96, kda: 94, push: 89, fight: 95 }
   },
@@ -70,6 +77,7 @@ const CARD_PRO_PRESETS = [
     id: "pma",
     name: "PMA",
     team: "NAVI",
+    teamLogo: "navi",
     pos: 3,
     flag: "UA",
     badge: "NAVI OFFLANE",
@@ -77,136 +85,29 @@ const CARD_PRO_PRESETS = [
     color: "#e2b24a",
     fx: "carbon",
     statLang: "en",
-    avatar: "./assets/players/pma.jpg",
+    avatar: "./assets/players/pma.png",
     ovr: 91,
     stats: { farm: 86, gold: 88, dmg: 92, kda: 90, push: 93, fight: 96 }
   }
 ];
 
-const CARD_SQUAD_PRESETS = [
-  {
-    id: "fancul",
-    name: "FANCUL",
-    team: "PL",
-    pos: 1,
-    flag: "UA",
-    badge: "№5 · КЕРРІ",
-    footer: "ПЛЕЙ-ОФ",
-    color: "#e88a2e",
-    fx: "sparks",
-    statLang: "ua",
-    avatar: "./assets/players/fancul.jpeg",
-    ovr: 95,
-    stats: { farm: 91, gold: 91, dmg: 98, kda: 91, push: 77, fight: 75 }
-  },
-  {
-    id: "ataraxia",
-    name: "ATARAXIA",
-    team: "PL",
-    pos: 3,
-    flag: "UA",
-    badge: "KALUSH CAPTAIN",
-    footer: "PLAYERKI",
-    color: "#8a4fd6",
-    fx: "comic",
-    statLang: "ua",
-    avatar: "./assets/players/ataraxia.jpeg",
-    ovr: 94,
-    stats: { farm: 89, gold: 90, dmg: 95, kda: 93, push: 92, fight: 96 }
-  },
-  {
-    id: "gibson",
-    name: "GIBSON",
-    team: "PL",
-    pos: 2,
-    flag: "UA",
-    badge: "PAUSE MASTER",
-    footer: "PLAYERKI",
-    color: "#e24b4b",
-    fx: "energy",
-    statLang: "ua",
-    avatar: "./assets/players/gibson.jpeg",
-    ovr: 93,
-    stats: { farm: 90, gold: 92, dmg: 97, kda: 91, push: 88, fight: 94 }
-  },
-  {
-    id: "mevar",
-    name: "MEVAR",
-    team: "PL",
-    pos: 4,
-    flag: "UA",
-    badge: "MEVAR CRAZY 322",
-    footer: "PLAYERKI",
-    color: "#2eb8ff",
-    fx: "sparks",
-    statLang: "ua",
-    avatar: "./assets/players/mevar.jpeg",
-    ovr: 92,
-    stats: { farm: 82, gold: 85, dmg: 93, kda: 94, push: 86, fight: 98 }
-  },
-  {
-    id: "abrikos",
-    name: "ABRIKOS",
-    team: "PL",
-    pos: 5,
-    flag: "UA",
-    badge: "AGUSHA KEP",
-    footer: "PLAYERKI",
-    color: "#38d97c",
-    fx: "sparks",
-    statLang: "ua",
-    avatar: "./assets/players/abrikos.jpeg",
-    ovr: 91,
-    stats: { farm: 79, gold: 84, dmg: 88, kda: 93, push: 89, fight: 97 }
-  },
-  {
-    id: "hon",
-    name: "HON",
-    team: "PL",
-    pos: 2,
-    flag: "UA",
-    badge: "SHARE TANGO",
-    footer: "PLAYERKI",
-    color: "#e2b24a",
-    fx: "holo",
-    statLang: "ua",
-    avatar: "./assets/players/hon.jpeg",
-    ovr: 92,
-    stats: { farm: 91, gold: 90, dmg: 94, kda: 92, push: 87, fight: 93 }
-  },
-  {
-    id: "evlscrm",
-    name: "EVLSCRM",
-    team: "PL",
-    pos: 1,
-    flag: "UA",
-    badge: "VETMO PIRANHA",
-    footer: "PLAYERKI",
-    color: "#94a3c8",
-    fx: "carbon",
-    statLang: "ua",
-    avatar: "./assets/players/evlscrm.jpeg",
-    ovr: 93,
-    stats: { farm: 94, gold: 93, dmg: 95, kda: 92, push: 90, fight: 91 }
-  }
-];
-
 const cardState = {
-  presetId: "fancul",
-  name: "FANCUL",
-  team: "PL",
+  presetId: "yatoro",
+  name: "YATORO",
+  team: "TS",
+  teamLogo: "teamspirit",
   pos: 1,
   flag: "UA",
-  badge: "№5 · КЕРРІ",
-  footer: "ПЛЕЙ-ОФ",
-  color: "#e88a2e",
-  fx: "sparks",
-  statLang: "ua",
+  badge: "AEGIS CHAMPION",
+  footer: "TEAM SPIRIT",
+  color: "#b85cff",
+  fx: "galaxy",
+  statLang: "en",
   autoOvr: false,
-  ovr: 95,
-  avatarSrc: "./assets/players/fancul.jpeg",
+  ovr: 98,
+  avatarSrc: "./assets/players/yatoro.png",
   avatarZoom: 1,
-  stats: { farm: 91, gold: 91, dmg: 98, kda: 91, push: 77, fight: 75 }
+  stats: { farm: 97, gold: 99, dmg: 98, kda: 96, push: 95, fight: 98 }
 };
 
 function hexToRgb(hex) {
@@ -286,12 +187,16 @@ function initCardBuilder() {
   const ui = {
     cardEl,
     tiltWrap: document.querySelector("#cardTiltWrap"),
+    scaleBox: document.querySelector("#cardScaleBox"),
+    mobileJumpBtn: document.querySelector("#mobilePreviewJumpBtn"),
     watermark: document.querySelector("#cardWatermark"),
     emblem: cardEl.querySelector(".dcard__emblem"),
     frameSvg: document.querySelector("#cardFrameSvg"),
     ovr: document.querySelector("#cardOvr"),
     pos: document.querySelector("#cardPos"),
     flag: document.querySelector("#cardFlag"),
+    teamLogoWrap: document.querySelector("#cardTeamLogoWrap"),
+    teamLogo: document.querySelector("#cardTeamLogo"),
     team: document.querySelector("#cardTeam"),
     avatarImg: document.querySelector("#cardAvatarImg"),
     avatarFallback: document.querySelector("#cardAvatarFallback"),
@@ -303,12 +208,12 @@ function initCardBuilder() {
     dotaIconImg: document.querySelector("#cardDotaIcon"),
 
     proPresets: document.querySelector("#cardProPresets"),
-    squadPresets: document.querySelector("#cardSquadPresets"),
     inputName: document.querySelector("#cardInputName"),
     inputTeam: document.querySelector("#cardInputTeam"),
     inputBadge: document.querySelector("#cardInputBadge"),
     inputFooter: document.querySelector("#cardInputFooter"),
     inputFlag: document.querySelector("#cardInputFlag"),
+    inputTeamLogo: document.querySelector("#cardInputTeamLogo"),
     posButtons: document.querySelector("#cardPosButtons"),
     avatarFile: document.querySelector("#cardAvatarFile"),
     avatarZoom: document.querySelector("#cardAvatarZoom"),
@@ -326,6 +231,7 @@ function initCardBuilder() {
   };
 
   let avatarLoadFailed = false;
+  let teamLogoLoadFailed = false;
 
   ui.avatarImg.addEventListener("load", () => {
     avatarLoadFailed = false;
@@ -338,6 +244,22 @@ function initCardBuilder() {
     ui.avatarImg.hidden = true;
     ui.avatarFallback.hidden = false;
   });
+
+  if (ui.teamLogo) {
+    ui.teamLogo.addEventListener("load", () => {
+      teamLogoLoadFailed = false;
+      if (CARD_TEAM_LOGOS[cardState.teamLogo]) {
+        ui.teamLogoWrap.hidden = false;
+        ui.team.hidden = true;
+      }
+    });
+
+    ui.teamLogo.addEventListener("error", () => {
+      teamLogoLoadFailed = true;
+      ui.teamLogoWrap.hidden = true;
+      ui.team.hidden = false;
+    });
+  }
 
   function computeAutoOvr() {
     const vals = CARD_STAT_DEFS.map((d) => Number(cardState.stats[d.key]) || 0);
@@ -356,16 +278,6 @@ function initCardBuilder() {
       ui.proPresets.appendChild(btn);
     });
 
-    ui.squadPresets.innerHTML = "";
-    CARD_SQUAD_PRESETS.forEach((p) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = `cb-chip${cardState.presetId === p.id ? " cb-chip--active" : ""}`;
-      btn.textContent = p.name;
-      btn.addEventListener("click", () => applyPreset(p));
-      ui.squadPresets.appendChild(btn);
-    });
-
     const customBtn = document.createElement("button");
     customBtn.type = "button";
     customBtn.className = `cb-chip${cardState.presetId === "custom" ? " cb-chip--active" : ""}`;
@@ -373,7 +285,8 @@ function initCardBuilder() {
     customBtn.addEventListener("click", () => {
       cardState.presetId = "custom";
       cardState.name = "NEW PLAYER";
-      cardState.team = "PL";
+      cardState.team = "PRO";
+      cardState.teamLogo = "none";
       cardState.badge = "CUSTOM CARD";
       cardState.footer = "DOTA 2";
       cardState.avatarSrc = "";
@@ -383,7 +296,7 @@ function initCardBuilder() {
       ui.inputName.focus();
       ui.inputName.select();
     });
-    ui.squadPresets.appendChild(customBtn);
+    ui.proPresets.appendChild(customBtn);
   }
 
   function renderSwatches() {
@@ -465,6 +378,9 @@ function initCardBuilder() {
     ui.inputBadge.value = cardState.badge;
     ui.inputFooter.value = cardState.footer;
     ui.inputFlag.value = cardState.flag;
+    if (ui.inputTeamLogo) {
+      ui.inputTeamLogo.value = cardState.teamLogo || "none";
+    }
     ui.customColor.value = cardState.color;
     ui.avatarZoom.value = String(cardState.avatarZoom);
     ui.inputOvr.value = String(cardState.ovr);
@@ -483,6 +399,7 @@ function initCardBuilder() {
     cardState.presetId = preset.id;
     cardState.name = preset.name;
     cardState.team = preset.team;
+    cardState.teamLogo = preset.teamLogo || "none";
     cardState.pos = preset.pos;
     cardState.flag = preset.flag;
     cardState.badge = preset.badge;
@@ -526,6 +443,26 @@ function initCardBuilder() {
     ui.pos.textContent = cardState.statLang === "en" ? posInfo.en : posInfo.ua;
     ui.flag.innerHTML = getFlagSvg(cardState.flag);
     ui.team.textContent = cardState.team.trim().toUpperCase();
+
+    const teamLogoSrc = CARD_TEAM_LOGOS[cardState.teamLogo] || "";
+    if (ui.teamLogo && ui.teamLogoWrap) {
+      if (teamLogoSrc) {
+        if (ui.teamLogo.getAttribute("src") !== teamLogoSrc) {
+          teamLogoLoadFailed = false;
+          ui.teamLogoWrap.hidden = false;
+          ui.team.hidden = true;
+          ui.teamLogo.src = teamLogoSrc;
+        } else if (!teamLogoLoadFailed) {
+          ui.teamLogoWrap.hidden = false;
+          ui.team.hidden = true;
+        }
+      } else {
+        ui.teamLogo.removeAttribute("src");
+        ui.teamLogoWrap.hidden = true;
+        ui.team.hidden = false;
+      }
+    }
+
     ui.badge.textContent = cardState.badge.trim().toUpperCase();
     ui.name.textContent = (cardState.name.trim() || "PLAYER").toUpperCase();
     ui.footerText.textContent = cardState.footer.trim().toUpperCase();
@@ -619,6 +556,12 @@ function initCardBuilder() {
     cardState.flag = ui.inputFlag.value;
     renderCardPreview();
   });
+  if (ui.inputTeamLogo) {
+    ui.inputTeamLogo.addEventListener("change", () => {
+      cardState.teamLogo = ui.inputTeamLogo.value;
+      renderCardPreview();
+    });
+  }
 
   ui.customColor.addEventListener("input", () => {
     cardState.color = ui.customColor.value;
@@ -666,7 +609,13 @@ function initCardBuilder() {
   ui.randomStatsBtn.addEventListener("click", randomizeStats);
   ui.randomAllBtn.addEventListener("click", randomizeAll);
   ui.exportBtn.addEventListener("click", () =>
-    exportCardToPng(ui.avatarImg, !avatarLoadFailed && Boolean(cardState.avatarSrc), ui.dotaIconImg)
+    exportCardToPng(
+      ui.avatarImg,
+      !avatarLoadFailed && Boolean(cardState.avatarSrc),
+      ui.dotaIconImg,
+      ui.teamLogo,
+      !teamLogoLoadFailed && Boolean(CARD_TEAM_LOGOS[cardState.teamLogo])
+    )
   );
 
   // Drag & Drop avatar onto card
@@ -700,8 +649,9 @@ function initCardBuilder() {
     }
   });
 
-  // Subtle 3D tilt + holographic glare
+  // Subtle 3D tilt + holographic glare (mouse/pen only so touch scroll stays smooth)
   ui.cardEl.addEventListener("pointermove", (event) => {
+    if (event.pointerType === "touch") return;
     const rect = ui.cardEl.getBoundingClientRect();
     const px = (event.clientX - rect.left) / rect.width;
     const py = (event.clientY - rect.top) / rect.height;
@@ -714,6 +664,44 @@ function initCardBuilder() {
   ui.cardEl.addEventListener("pointerleave", () => {
     ui.cardEl.style.transform = "rotateX(0deg) rotateY(0deg)";
   });
+
+  // Dynamic responsive card scaling for narrow mobile viewports
+  function updateCardScale() {
+    if (!ui.tiltWrap || !ui.scaleBox) return;
+    const wrapStyle = window.getComputedStyle(ui.tiltWrap);
+    const padX = (parseFloat(wrapStyle.paddingLeft) || 0) + (parseFloat(wrapStyle.paddingRight) || 0);
+    const availableW = Math.max(0, ui.tiltWrap.clientWidth - padX);
+    if (!availableW) return;
+    const scale = Math.min(1, Math.max(0.62, availableW / 344));
+    ui.scaleBox.style.setProperty("--card-scale", scale.toFixed(4));
+  }
+
+  updateCardScale();
+  if (typeof ResizeObserver !== "undefined" && ui.tiltWrap) {
+    const ro = new ResizeObserver(updateCardScale);
+    ro.observe(ui.tiltWrap);
+  }
+  window.addEventListener("resize", updateCardScale, { passive: true });
+
+  // Floating "Back to card" button on mobile when preview scrolls out of view
+  if (ui.mobileJumpBtn && ui.tiltWrap) {
+    ui.mobileJumpBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    if (typeof IntersectionObserver !== "undefined") {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[0];
+          if (!entry) return;
+          const isMobileLayout = window.innerWidth <= 1040;
+          ui.mobileJumpBtn.hidden = !isMobileLayout || entry.isIntersecting;
+        },
+        { threshold: 0.15 }
+      );
+      observer.observe(ui.tiltWrap);
+    }
+  }
 
   syncInputsFromState();
   renderPresetButtons();
@@ -780,7 +768,7 @@ function drawCanvasFlag(ctx, code, x, y, w, h) {
   ctx.stroke();
 }
 
-function exportCardToPng(avatarImgEl, hasAvatar, dotaIconEl) {
+function exportCardToPng(avatarImgEl, hasAvatar, dotaIconEl, teamLogoEl, hasTeamLogo) {
   const W = 688;
   const H = 996;
   const canvas = document.createElement("canvas");
@@ -796,95 +784,233 @@ function exportCardToPng(avatarImgEl, hasAvatar, dotaIconEl) {
   traceLegendShieldPath(ctx, W, H);
   ctx.clip();
 
-  const bgGrad = ctx.createLinearGradient(0, 0, W * 0.4, H);
+  // 1. Base card background (matching .dcard__bg)
+  const bgGrad = ctx.createLinearGradient(W * 0.22, 0, W * 0.78, H);
   bgGrad.addColorStop(0, pal.mid);
   bgGrad.addColorStop(0.58, pal.dark);
   bgGrad.addColorStop(1, "#07050b");
   ctx.fillStyle = bgGrad;
   ctx.fillRect(0, 0, W, H);
 
-  const glow1 = ctx.createRadialGradient(W * 0.66, H * 0.24, 10, W * 0.66, H * 0.24, W * 0.6);
-  glow1.addColorStop(0, `rgba(${pal.rgbStr}, 0.45)`);
+  const glow1 = ctx.createRadialGradient(W * 0.66, H * 0.24, 10, W * 0.66, H * 0.24, W * 0.62);
+  glow1.addColorStop(0, `rgba(${pal.rgbStr}, 0.42)`);
   glow1.addColorStop(1, "transparent");
   ctx.fillStyle = glow1;
   ctx.fillRect(0, 0, W, H);
 
-  // Watermark
+  const glow2 = ctx.createRadialGradient(W * 0.22, H * 0.86, 10, W * 0.22, H * 0.86, W * 0.6);
+  glow2.addColorStop(0, `rgba(${pal.rgbStr}, 0.28)`);
+  glow2.addColorStop(1, "transparent");
+  ctx.fillStyle = glow2;
+  ctx.fillRect(0, 0, W, H);
+
+  // 2. Watermark
   ctx.save();
   ctx.translate(W / 2, H / 2);
   ctx.rotate((-18 * Math.PI) / 180);
-  ctx.font = `900 76px ${fontFam}`;
-  ctx.fillStyle = `rgba(${pal.rgbStr}, 0.05)`;
+  ctx.font = `900 84px ${fontFam}`;
+  ctx.fillStyle = pal.light;
+  ctx.globalAlpha = 0.045;
   ctx.textAlign = "center";
   const wm = (cardState.team || "DOTA 2").toUpperCase();
   const wmLine = `${wm}   ${wm}   ${wm}   ${wm}`;
   for (let row = -5; row <= 5; row += 1) {
-    ctx.fillText(wmLine, row % 2 ? -60 : 0, row * 105);
+    ctx.fillText(wmLine, row % 2 ? -72 : 0, row * 108);
   }
   ctx.restore();
 
-  // Background effect
-  if (cardState.fx === "sparks" || cardState.fx === "galaxy") {
+  // 3. Background FX (matching .dcard--fx-*)
+  if (cardState.fx === "sparks") {
     const pts = [
-      [0.14, 0.2, 5], [0.84, 0.16, 4], [0.28, 0.66, 6], [0.78, 0.72, 4.5],
-      [0.52, 0.84, 5], [0.9, 0.42, 3.5], [0.12, 0.48, 5], [0.64, 0.12, 3.8],
-      [0.42, 0.36, 5.5], [0.88, 0.82, 4], [0.2, 0.82, 4.5], [0.72, 0.54, 6]
+      [0.14, 0.2, 5.2, "rgba(255,232,175,0.92)"],
+      [0.84, 0.16, 4, `rgba(${pal.rgbStr},0.95)`],
+      [0.28, 0.66, 6, "rgba(255,240,200,0.85)"],
+      [0.78, 0.72, 4.4, `rgba(${pal.rgbStr},0.95)`],
+      [0.52, 0.84, 4.8, "rgba(255,224,155,0.85)"],
+      [0.9, 0.42, 3.6, "rgba(255,255,255,0.8)"],
+      [0.12, 0.48, 5, `rgba(${pal.rgbStr},0.9)`],
+      [0.64, 0.12, 3.6, "rgba(255,255,255,0.85)"],
+      [0.42, 0.36, 5.6, `rgba(${pal.rgbStr},0.7)`],
+      [0.88, 0.82, 4, "rgba(255,226,170,0.85)"],
+      [0.2, 0.82, 4.4, `rgba(${pal.rgbStr},0.9)`],
+      [0.72, 0.54, 6, "rgba(255,255,255,0.75)"]
     ];
-    pts.forEach(([px, py, r], i) => {
+    pts.forEach(([px, py, r, color]) => {
+      const g = ctx.createRadialGradient(W * px, H * py, 0, W * px, H * py, r);
+      g.addColorStop(0.45, color);
+      g.addColorStop(1, "transparent");
+      ctx.fillStyle = g;
       ctx.beginPath();
-      ctx.fillStyle = i % 2 === 0 ? "#ffe9b8" : `rgba(${pal.rgbStr}, 0.95)`;
+      ctx.arc(W * px, H * py, r, 0, Math.PI * 2);
+      ctx.fill();
+    });
+  } else if (cardState.fx === "galaxy") {
+    const neb1 = ctx.createRadialGradient(W * 0.75, H * 0.22, 10, W * 0.75, H * 0.22, W * 0.75);
+    neb1.addColorStop(0, `rgba(${pal.rgbStr}, 0.45)`);
+    neb1.addColorStop(1, "transparent");
+    ctx.fillStyle = neb1;
+    ctx.fillRect(0, 0, W, H);
+
+    const neb2 = ctx.createRadialGradient(W * 0.2, H * 0.78, 10, W * 0.2, H * 0.78, W * 0.65);
+    neb2.addColorStop(0, "rgba(168, 92, 255, 0.34)");
+    neb2.addColorStop(1, "transparent");
+    ctx.fillStyle = neb2;
+    ctx.fillRect(0, 0, W, H);
+
+    const stars = [
+      [0.18, 0.14, 3.6, "#fff"], [0.36, 0.26, 2.8, "#fff"], [0.82, 0.2, 4.4, "#fff"],
+      [0.68, 0.36, 3, "#fff"], [0.24, 0.58, 4, "#fff"], [0.88, 0.66, 2.8, "#fff"],
+      [0.48, 0.78, 3.6, "#fff"], [0.12, 0.84, 3.2, "#fff"], [0.76, 0.86, 4.8, pal.light]
+    ];
+    stars.forEach(([px, py, r, color]) => {
+      ctx.fillStyle = color;
+      ctx.beginPath();
       ctx.arc(W * px, H * py, r, 0, Math.PI * 2);
       ctx.fill();
     });
   } else if (cardState.fx === "carbon") {
-    ctx.strokeStyle = "rgba(255,255,255,0.06)";
-    ctx.lineWidth = 6;
-    for (let i = -H; i < W + H; i += 22) {
+    const cg = ctx.createRadialGradient(W * 0.7, H * 0.28, 10, W * 0.7, H * 0.28, W * 0.52);
+    cg.addColorStop(0, `rgba(${pal.rgbStr}, 0.28)`);
+    cg.addColorStop(1, "transparent");
+    ctx.fillStyle = cg;
+    ctx.fillRect(0, 0, W, H);
+
+    const step = 20;
+    ctx.lineWidth = 8;
+
+    // -45deg dark diagonal weave
+    ctx.strokeStyle = "rgba(0, 0, 0, 0.35)";
+    for (let i = -H; i < W + H; i += step) {
+      ctx.beginPath();
+      ctx.moveTo(i, H);
+      ctx.lineTo(i + H, 0);
+      ctx.stroke();
+    }
+
+    // +45deg subtle light diagonal weave
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.065)";
+    for (let i = -H; i < W + H; i += step) {
       ctx.beginPath();
       ctx.moveTo(i, 0);
       ctx.lineTo(i + H, H);
       ctx.stroke();
     }
   } else if (cardState.fx === "comic") {
-    ctx.fillStyle = `rgba(${pal.rgbStr}, 0.22)`;
-    for (let y = 10; y < H; y += 18) {
-      for (let x = 10; x < W; x += 18) {
+    ctx.save();
+    ctx.translate(W * 0.64, H * 0.3);
+    ctx.fillStyle = `rgba(${pal.rgbStr}, 0.14)`;
+    for (let deg = -10; deg < 350; deg += 18) {
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.arc(0, 0, H * 1.2, (deg * Math.PI) / 180, ((deg + 6) * Math.PI) / 180);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+
+    ctx.fillStyle = `rgba(${pal.rgbStr}, 0.26)`;
+    for (let y = 9; y < H; y += 18) {
+      for (let x = 9; x < W; x += 18) {
         ctx.beginPath();
-        ctx.arc(x, y, 3, 0, Math.PI * 2);
+        ctx.arc(x, y, 3.2, 0, Math.PI * 2);
         ctx.fill();
       }
     }
   } else if (cardState.fx === "energy") {
+    const eg = ctx.createRadialGradient(W * 0.5, H * 0.42, 10, W * 0.5, H * 0.42, W * 0.65);
+    eg.addColorStop(0, `rgba(${pal.rgbStr}, 0.25)`);
+    eg.addColorStop(1, "transparent");
+    ctx.fillStyle = eg;
+    ctx.fillRect(0, 0, W, H);
+
     ctx.strokeStyle = `rgba(${pal.rgbStr}, 0.22)`;
     ctx.lineWidth = 6;
-    for (let i = -H; i < W + H; i += 80) {
+    for (let i = -H; i < W + H; i += 96) {
       ctx.beginPath();
       ctx.moveTo(i, H);
-      ctx.lineTo(i + H * 0.6, 0);
+      ctx.lineTo(i + H * 0.62, 0);
       ctx.stroke();
     }
+
+    const slash = ctx.createLinearGradient(0, 0, W, H * 0.7);
+    slash.addColorStop(0.2, "transparent");
+    slash.addColorStop(0.48, `rgba(${pal.rgbStr}, 0.32)`);
+    slash.addColorStop(0.5, "rgba(255, 255, 255, 0.14)");
+    slash.addColorStop(0.56, "transparent");
+    ctx.fillStyle = slash;
+    ctx.fillRect(0, 0, W, H);
   } else if (cardState.fx === "holo") {
+    ctx.save();
+    ctx.globalCompositeOperation = "screen";
     const holo = ctx.createLinearGradient(0, 0, W, H);
-    holo.addColorStop(0, "rgba(255,80,180,0.18)");
-    holo.addColorStop(0.35, "rgba(80,220,255,0.22)");
-    holo.addColorStop(0.7, "rgba(255,232,100,0.2)");
-    holo.addColorStop(1, "rgba(150,90,255,0.22)");
+    holo.addColorStop(0, "rgba(255, 80, 180, 0.16)");
+    holo.addColorStop(0.26, "rgba(80, 220, 255, 0.2)");
+    holo.addColorStop(0.52, "rgba(255, 232, 100, 0.18)");
+    holo.addColorStop(0.78, "rgba(150, 90, 255, 0.22)");
+    holo.addColorStop(1, "rgba(90, 255, 175, 0.16)");
     ctx.fillStyle = holo;
     ctx.fillRect(0, 0, W, H);
+
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.08)";
+    ctx.lineWidth = 4;
+    for (let i = -H; i < W + H; i += 18) {
+      ctx.beginPath();
+      ctx.moveTo(i, H);
+      ctx.lineTo(i + H, 0);
+      ctx.stroke();
+    }
+    ctx.restore();
   }
 
-  // Top-left metadata
+  // 4. Emblem behind portrait (matching .dcard__emblem)
+  ctx.save();
+  ctx.globalAlpha = 0.16;
+  const embX = W - 40 - 132;
+  const embY = 116 + 132;
+  const embScale = 264 / 120;
+  ctx.translate(embX, embY);
+  ctx.scale(embScale, embScale);
+  ctx.strokeStyle = pal.light;
+  ctx.lineWidth = 5;
+  ctx.beginPath();
+  ctx.arc(0, 0, 52, 0, Math.PI * 2);
+  ctx.stroke();
+
+  ctx.strokeStyle = pal.hex;
+  ctx.lineWidth = 3;
+  ctx.setLineDash([10, 6]);
+  ctx.beginPath();
+  ctx.arc(0, 0, 40, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  ctx.strokeStyle = pal.light;
+  ctx.lineWidth = 8;
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.moveTo(-22, -20);
+  ctx.lineTo(22, 20);
+  ctx.moveTo(16, -26);
+  ctx.lineTo(26, -16);
+  ctx.moveTo(-26, 16);
+  ctx.lineTo(-16, 26);
+  ctx.stroke();
+  ctx.restore();
+
+  // 5. Top-left metadata
   const posInfo = CARD_POSITIONS[cardState.pos] || CARD_POSITIONS[1];
   const posText = cardState.statLang === "en" ? posInfo.en : posInfo.ua;
 
   ctx.textAlign = "center";
   ctx.font = `900 112px ${fontFam}`;
-  ctx.fillStyle = "#000";
-  ctx.fillText(String(cardState.ovr), 132 + 5, 168 + 5);
+  ctx.fillStyle = "rgba(0, 0, 0, 0.65)";
+  ctx.fillText(String(cardState.ovr), 132, 168 + 6);
   ctx.fillStyle = pal.light;
   ctx.fillText(String(cardState.ovr), 132, 168);
 
   ctx.font = `900 38px ${fontFam}`;
+  ctx.fillStyle = "rgba(0, 0, 0, 0.65)";
+  ctx.fillText(posText, 132, 218 + 4);
   ctx.fillStyle = "#ffffff";
   ctx.fillText(posText, 132, 218);
 
@@ -894,7 +1020,20 @@ function exportCardToPng(avatarImgEl, hasAvatar, dotaIconEl) {
     metaY += 74;
   }
 
-  if (cardState.team.trim()) {
+  if (hasTeamLogo && teamLogoEl && teamLogoEl.complete && teamLogoEl.naturalWidth > 0) {
+    const boxSize = 86;
+    const lw = teamLogoEl.naturalWidth;
+    const lh = teamLogoEl.naturalHeight;
+    const scale = Math.min(boxSize / lw, boxSize / lh);
+    const dw = lw * scale;
+    const dh = lh * scale;
+    ctx.save();
+    ctx.shadowColor = "rgba(0,0,0,0.75)";
+    ctx.shadowBlur = 10;
+    ctx.shadowOffsetY = 4;
+    ctx.drawImage(teamLogoEl, 132 - dw / 2, metaY + (boxSize - dh) / 2, dw, dh);
+    ctx.restore();
+  } else if (cardState.team.trim()) {
     ctx.fillStyle = "rgba(0,0,0,0.45)";
     ctx.strokeStyle = `rgba(${pal.rgbStr}, 0.85)`;
     ctx.lineWidth = 3;
@@ -907,87 +1046,120 @@ function exportCardToPng(avatarImgEl, hasAvatar, dotaIconEl) {
     ctx.fillText(cardState.team.trim().toUpperCase(), 132, metaY + 31);
   }
 
-  // Portrait
+  // 6. Portrait (transparent background + soft bottom alpha fade, matching CSS mask-image)
   const px = 266;
-  const py = 78;
-  const pw = 344;
-  const ph = 356;
+  const py = 72;
+  const pw = 364;
+  const ph = 376;
 
-  ctx.save();
-  ctx.beginPath();
-  ctx.roundRect(px, py, pw, ph, 20);
-  ctx.clip();
+  const portraitCanvas = document.createElement("canvas");
+  portraitCanvas.width = pw;
+  portraitCanvas.height = ph;
+  const pCtx = portraitCanvas.getContext("2d");
 
-  ctx.fillStyle = "#14192e";
-  ctx.fillRect(px, py, pw, ph);
+  if (pCtx) {
+    pCtx.save();
+    pCtx.beginPath();
+    pCtx.roundRect(0, 0, pw, ph, 20);
+    pCtx.clip();
 
-  if (hasAvatar && avatarImgEl && avatarImgEl.naturalWidth > 0) {
-    const iw = avatarImgEl.naturalWidth;
-    const ih = avatarImgEl.naturalHeight;
-    const scale = Math.max(pw / iw, ph / ih) * cardState.avatarZoom;
-    const dw = iw * scale;
-    const dh = ih * scale;
-    const dx = px + (pw - dw) / 2;
-    const dy = py + (ph - dh) * 0.25;
-    ctx.drawImage(avatarImgEl, dx, dy, dw, dh);
-  } else {
-    ctx.font = `900 108px ${fontFam}`;
-    ctx.fillStyle = pal.light;
-    ctx.textAlign = "center";
-    const init = (cardState.name.trim() || "PL").replace(/[^a-zA-Zа-яА-ЯіІїЇєЄ0-9]/g, "").slice(0, 2).toUpperCase() || "PL";
-    ctx.fillText(init, px + pw / 2, py + ph / 2 + 36);
+    if (hasAvatar && avatarImgEl && avatarImgEl.naturalWidth > 0) {
+      const iw = avatarImgEl.naturalWidth;
+      const ih = avatarImgEl.naturalHeight;
+      const scale = Math.max(pw / iw, ph / ih) * cardState.avatarZoom;
+      const dw = iw * scale;
+      const dh = ih * scale;
+      const dx = (pw - dw) / 2;
+      const dy = (ph - dh) * 0.15;
+      pCtx.drawImage(avatarImgEl, dx, dy, dw, dh);
+    } else {
+      const fbGrad = pCtx.createLinearGradient(0, 0, pw * 0.4, ph);
+      fbGrad.addColorStop(0, "#1a2138");
+      fbGrad.addColorStop(1, "#0b0e1a");
+      pCtx.fillStyle = fbGrad;
+      pCtx.fillRect(0, 0, pw, ph);
+
+      const fbGlow = pCtx.createRadialGradient(pw * 0.5, ph * 0.35, 10, pw * 0.5, ph * 0.35, pw * 0.65);
+      fbGlow.addColorStop(0, `rgba(${pal.rgbStr}, 0.42)`);
+      fbGlow.addColorStop(1, "transparent");
+      pCtx.fillStyle = fbGlow;
+      pCtx.fillRect(0, 0, pw, ph);
+
+      pCtx.font = `900 108px ${fontFam}`;
+      pCtx.fillStyle = pal.light;
+      pCtx.textAlign = "center";
+      const init = (cardState.name.trim() || "PL").replace(/[^a-zA-Zа-яА-ЯіІїЇєЄ0-9]/g, "").slice(0, 2).toUpperCase() || "PL";
+      pCtx.fillText(init, pw / 2, ph / 2 + 36);
+    }
+    pCtx.restore();
+
+    // Soft alpha fade at bottom (74% -> 100%)
+    pCtx.globalCompositeOperation = "destination-in";
+    const maskGrad = pCtx.createLinearGradient(0, 0, 0, ph);
+    maskGrad.addColorStop(0, "#000");
+    maskGrad.addColorStop(0.74, "#000");
+    maskGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
+    pCtx.fillStyle = maskGrad;
+    pCtx.fillRect(0, 0, pw, ph);
+
+    ctx.drawImage(portraitCanvas, px, py);
   }
 
-  const fade = ctx.createLinearGradient(0, py + ph * 0.65, 0, py + ph);
-  fade.addColorStop(0, "transparent");
-  fade.addColorStop(1, pal.dark);
-  ctx.fillStyle = fade;
-  ctx.fillRect(px, py + ph * 0.65, pw, ph * 0.35 + 4);
-  ctx.restore();
-
-  // Badge ribbon
+  // 7. Badge ribbon
   if (cardState.badge.trim()) {
     const bText = cardState.badge.trim().toUpperCase();
-    ctx.font = `900 22px ${fontFam}`;
-    const bw = Math.min(340, Math.max(170, ctx.measureText(bText).width + 44));
+    ctx.font = `900 20px ${fontFam}`;
+    const bw = Math.min(370, Math.max(170, ctx.measureText(bText).width + 44));
     const bx = px + pw - bw + 6;
-    const by = py + ph - 26;
-    ctx.fillStyle = "#110d1e";
+    const by = py + ph - 46;
+    ctx.save();
+    ctx.shadowColor = "rgba(0,0,0,0.75)";
+    ctx.shadowBlur = 20;
+    ctx.shadowOffsetY = 8;
+    const badgeGrad = ctx.createLinearGradient(0, by, 0, by + 40);
+    badgeGrad.addColorStop(0, "rgba(24, 18, 36, 0.94)");
+    badgeGrad.addColorStop(1, "rgba(10, 8, 18, 0.96)");
+    ctx.fillStyle = badgeGrad;
     ctx.strokeStyle = pal.light;
     ctx.lineWidth = 4;
     ctx.beginPath();
-    ctx.roundRect(bx, by, bw, 42, 6);
+    ctx.roundRect(bx, by, bw, 40, 8);
     ctx.fill();
     ctx.stroke();
+    ctx.restore();
     ctx.fillStyle = "#fff";
     ctx.textAlign = "center";
-    ctx.fillText(bText, bx + bw / 2, by + 29);
+    ctx.fillText(bText, bx + bw / 2, by + 27);
   }
 
-  // Player Name
+  // 8. Player Name
   const nameY = 515;
-  ctx.strokeStyle = `rgba(${pal.rgbStr}, 0.55)`;
+  ctx.strokeStyle = `rgba(${pal.rgbStr}, 0.6)`;
   ctx.lineWidth = 3;
   ctx.beginPath();
-  ctx.moveTo(64, nameY - 62);
-  ctx.lineTo(W - 64, nameY - 62);
-  ctx.moveTo(64, nameY + 24);
-  ctx.lineTo(W - 64, nameY + 24);
+  ctx.moveTo(68, nameY - 62);
+  ctx.lineTo(W - 68, nameY - 62);
+  ctx.moveTo(68, nameY + 24);
+  ctx.lineTo(W - 68, nameY + 24);
   ctx.stroke();
 
-  ctx.font = `900 62px ${fontFam}`;
+  ctx.font = `900 64px ${fontFam}`;
   ctx.textAlign = "center";
-  ctx.fillStyle = "#000";
-  ctx.fillText((cardState.name.trim() || "PLAYER").toUpperCase(), W / 2 + 4, nameY + 4);
+  ctx.fillStyle = "rgba(0, 0, 0, 0.72)";
+  ctx.fillText((cardState.name.trim() || "PLAYER").toUpperCase(), W / 2, nameY + 6);
   ctx.fillStyle = "#ffffff";
   ctx.fillText((cardState.name.trim() || "PLAYER").toUpperCase(), W / 2, nameY);
 
-  // Stats 2x3
-  ctx.strokeStyle = `rgba(${pal.rgbStr}, 0.75)`;
+  // 9. Stats 2x3 with gradient center divider
+  const divGrad = ctx.createLinearGradient(0, 572, 0, 800);
+  divGrad.addColorStop(0, "transparent");
+  divGrad.addColorStop(0.5, `rgba(${pal.rgbStr}, 0.85)`);
+  divGrad.addColorStop(1, "transparent");
+  ctx.strokeStyle = divGrad;
   ctx.lineWidth = 3;
   ctx.beginPath();
-  ctx.moveTo(W / 2, 576);
-  ctx.lineTo(W / 2, 796);
+  ctx.moveTo(W / 2, 572);
+  ctx.lineTo(W / 2, 800);
   ctx.stroke();
 
   CARD_STAT_DEFS.forEach((def, idx) => {
@@ -999,17 +1171,19 @@ function exportCardToPng(avatarImgEl, hasAvatar, dotaIconEl) {
     const lbl = cardState.statLang === "en" ? def.en : def.ua;
 
     ctx.textAlign = "right";
-    ctx.font = `900 48px ${fontFam}`;
+    ctx.font = `900 50px ${fontFam}`;
+    ctx.fillStyle = "rgba(0, 0, 0, 0.65)";
+    ctx.fillText(val, cx - 6, cy + 4);
     ctx.fillStyle = pal.light;
     ctx.fillText(val, cx - 6, cy);
 
     ctx.textAlign = "left";
     ctx.font = `700 28px ${fontFam}`;
-    ctx.fillStyle = "rgba(242,236,255,0.82)";
+    ctx.fillStyle = "rgba(242,236,255,0.78)";
     ctx.fillText(lbl, cx + 10, cy - 2);
   });
 
-  // Footer text + Dota 2 icon
+  // 10. Footer text + Dota 2 icon
   if (cardState.footer.trim()) {
     ctx.textAlign = "center";
     ctx.font = `800 22px ${fontFam}`;
@@ -1018,22 +1192,110 @@ function exportCardToPng(avatarImgEl, hasAvatar, dotaIconEl) {
   }
   if (dotaIconEl && dotaIconEl.complete && dotaIconEl.naturalWidth > 0) {
     const iconSize = 60;
+    ctx.save();
+    ctx.shadowColor = "rgba(0,0,0,0.85)";
+    ctx.shadowBlur = 12;
+    ctx.shadowOffsetY = 4;
     ctx.drawImage(dotaIconEl, (W - iconSize) / 2, 878, iconSize, iconSize);
+    ctx.restore();
   }
 
   ctx.restore();
 
-  traceLegendShieldPath(ctx, W, H);
-  ctx.strokeStyle = pal.light;
+  // 11. Metallic outer shield frame + inner thin white border + top diamond (matching getLegendFrameSvg)
+  const metalGrad = ctx.createLinearGradient(0, 0, W, H);
+  metalGrad.addColorStop(0, pal.light);
+  metalGrad.addColorStop(0.45, pal.hex);
+  metalGrad.addColorStop(1, pal.light);
+
+  ctx.save();
+  ctx.lineJoin = "round";
+  ctx.beginPath();
+  ctx.moveTo(344, 12);
+  ctx.lineTo(424, 38);
+  ctx.lineTo(576, 48);
+  ctx.lineTo(676, 96);
+  ctx.lineTo(676, 840);
+  ctx.lineTo(532, 916);
+  ctx.lineTo(344, 986);
+  ctx.lineTo(156, 916);
+  ctx.lineTo(12, 840);
+  ctx.lineTo(12, 96);
+  ctx.lineTo(112, 48);
+  ctx.lineTo(264, 38);
+  ctx.closePath();
+  ctx.strokeStyle = metalGrad;
   ctx.lineWidth = 12;
   ctx.stroke();
 
+  ctx.beginPath();
+  ctx.moveTo(344, 30);
+  ctx.lineTo(418, 54);
+  ctx.lineTo(566, 62);
+  ctx.lineTo(660, 106);
+  ctx.lineTo(660, 830);
+  ctx.lineTo(524, 900);
+  ctx.lineTo(344, 966);
+  ctx.lineTo(164, 900);
+  ctx.lineTo(28, 830);
+  ctx.lineTo(28, 106);
+  ctx.lineTo(122, 62);
+  ctx.lineTo(270, 54);
+  ctx.closePath();
+  ctx.strokeStyle = "rgba(255, 255, 255, 0.45)";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  // Top diamond gem
+  ctx.beginPath();
+  ctx.moveTo(344, 4);
+  ctx.lineTo(368, 30);
+  ctx.lineTo(344, 56);
+  ctx.lineTo(320, 30);
+  ctx.closePath();
+  ctx.fillStyle = pal.light;
+  ctx.fill();
+  ctx.strokeStyle = "#000";
+  ctx.lineWidth = 4;
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.moveTo(344, 14);
+  ctx.lineTo(356, 30);
+  ctx.lineTo(344, 46);
+  ctx.lineTo(332, 30);
+  ctx.closePath();
+  ctx.fillStyle = pal.hex;
+  ctx.fill();
+  ctx.restore();
+
   try {
-    const link = document.createElement("a");
     const safeName = (cardState.name.trim() || "player").toLowerCase().replace(/[^a-z0-9а-яіїє_-]+/gi, "_");
-    link.download = `${safeName}_card.png`;
-    link.href = canvas.toDataURL("image/png");
-    link.click();
+    const filename = `${safeName}_card.png`;
+    const triggerDownload = (href, revokeAfter) => {
+      const link = document.createElement("a");
+      link.download = filename;
+      link.href = href;
+      link.rel = "noopener";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      if (revokeAfter) {
+        setTimeout(() => URL.revokeObjectURL(href), 2000);
+      }
+    };
+
+    if (typeof canvas.toBlob === "function") {
+      canvas.toBlob((blob) => {
+        if (blob) {
+          triggerDownload(URL.createObjectURL(blob), true);
+        } else {
+          triggerDownload(canvas.toDataURL("image/png"), false);
+        }
+      }, "image/png");
+    } else {
+      triggerDownload(canvas.toDataURL("image/png"), false);
+    }
   } catch {
     window.alert("Щоб завантажити PNG, відкрий сайт через localhost або GitHub Pages, або завантаж своє фото кнопкою «Завантажити аватарку».");
   }

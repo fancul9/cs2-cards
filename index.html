@@ -2,7 +2,8 @@
 <html lang="uk">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#090d1c">
   <title>DOTA CARDS — Collector Card Studio</title>
   <link rel="icon" type="image/png" href="./assets/dota_icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,7 +32,9 @@
         </div>
 
         <div class="card-tilt-wrap" id="cardTiltWrap">
-          <div id="dotaCard" class="dcard dcard--legend dcard--fx-sparks" data-style="legend" data-fx="sparks">
+          <div class="card-scale-box" id="cardScaleBox">
+            <div class="card-scale-inner" id="cardScaleInner">
+              <div id="dotaCard" class="dcard dcard--legend dcard--fx-galaxy" data-style="legend" data-fx="galaxy">
             <div class="dcard__outer-glow" aria-hidden="true"></div>
             <div class="dcard__shell">
               <div class="dcard__bg" aria-hidden="true"></div>
@@ -44,36 +47,41 @@
               <div class="dcard__content">
                 <div class="dcard__top">
                   <div class="dcard__meta-col">
-                    <span id="cardOvr" class="dcard__ovr">95</span>
-                    <span id="cardPos" class="dcard__pos">КЕР</span>
+                    <span id="cardOvr" class="dcard__ovr">98</span>
+                    <span id="cardPos" class="dcard__pos">POS 1</span>
                     <span id="cardFlag" class="dcard__flag" aria-hidden="true"></span>
-                    <span id="cardTeam" class="dcard__team">PL</span>
+                    <span id="cardTeamLogoWrap" class="dcard__team-logo-wrap">
+                      <img id="cardTeamLogo" class="dcard__team-logo" src="./assets/teams/teamspirit_icon.webp" alt="Team logo">
+                    </span>
+                    <span id="cardTeam" class="dcard__team" hidden>TS</span>
                   </div>
 
                   <div class="dcard__portrait-col">
                     <div id="cardPortraitWrap" class="dcard__portrait-wrap">
-                      <img id="cardAvatarImg" class="dcard__avatar" src="./assets/players/fancul.jpeg" alt="Player avatar">
+                      <img id="cardAvatarImg" class="dcard__avatar" src="./assets/players/yatoro.png" alt="Player avatar">
                       <div id="cardAvatarFallback" class="dcard__avatar-fallback" hidden>
-                        <span id="cardAvatarInitials" class="dcard__avatar-initials">FN</span>
+                        <span id="cardAvatarInitials" class="dcard__avatar-initials">YA</span>
                       </div>
                     </div>
-                    <div id="cardBadge" class="dcard__badge">№5 · КЕРРІ</div>
+                    <div id="cardBadge" class="dcard__badge">AEGIS CHAMPION</div>
                   </div>
                 </div>
 
                 <div class="dcard__name-wrap">
-                  <span id="cardName" class="dcard__name">FANCUL</span>
+                  <span id="cardName" class="dcard__name">YATORO</span>
                 </div>
 
                 <div id="cardStatsGrid" class="dcard__stats"></div>
 
                 <div class="dcard__footer">
-                  <span id="cardFooterText" class="dcard__footer-text">ПЛЕЙ-ОФ</span>
+                  <span id="cardFooterText" class="dcard__footer-text">TEAM SPIRIT</span>
                   <span class="dcard__footer-mark" aria-hidden="true">
                     <img id="cardDotaIcon" class="dcard__dota-icon" src="./assets/dota_icon.png" alt="Dota 2">
                   </span>
                 </div>
               </div>
+            </div>
+          </div>
             </div>
           </div>
         </div>
@@ -83,7 +91,8 @@
           <button id="cardRandomAllBtn" class="card-action-btn card-action-btn--violet" type="button">✨ Рандом все</button>
           <button id="cardExportBtn" class="card-action-btn card-action-btn--green" type="button">💾 Зберегти PNG</button>
         </div>
-        <p class="cards-stage__tip">Порада: перетягни фото на карточку або натисни <b>Ctrl + V</b>, щоб вставити аватарку з буфера</p>
+        <p class="cards-stage__tip cards-stage__tip--desktop">Порада: перетягни фото на карточку або натисни <b>Ctrl + V</b>, щоб вставити аватарку з буфера</p>
+        <p class="cards-stage__tip cards-stage__tip--mobile">Порада: обери гравця нижче або завантаж своє фото у розділі «Інформація та аватарка»</p>
       </section>
 
       <section class="cards-builder">
@@ -93,8 +102,6 @@
           </div>
           <div class="cb-presets-label">PRO ГРАВЦІ</div>
           <div id="cardProPresets" class="cb-chip-row"></div>
-          <div class="cb-presets-label">PLAYERKI SQUAD</div>
-          <div id="cardSquadPresets" class="cb-chip-row"></div>
         </div>
 
         <div class="cb-block">
@@ -104,19 +111,19 @@
           <div class="cb-form-grid">
             <label class="cb-field">
               <span>Нікнейм</span>
-              <input id="cardInputName" type="text" maxlength="16" value="FANCUL" placeholder="Впиши нік">
+              <input id="cardInputName" type="text" maxlength="16" value="YATORO" placeholder="Впиши нік">
             </label>
             <label class="cb-field">
               <span>Тег команди</span>
-              <input id="cardInputTeam" type="text" maxlength="6" value="PL" placeholder="PL / NAVI">
+              <input id="cardInputTeam" type="text" maxlength="6" value="TS" placeholder="TS / NAVI">
             </label>
             <label class="cb-field">
               <span>Бейдж / Титул</span>
-              <input id="cardInputBadge" type="text" maxlength="20" value="№5 · КЕРРІ" placeholder="AEGIS CHAMPION">
+              <input id="cardInputBadge" type="text" maxlength="20" value="AEGIS CHAMPION" placeholder="AEGIS CHAMPION">
             </label>
             <label class="cb-field">
               <span>Нижній підпис</span>
-              <input id="cardInputFooter" type="text" maxlength="18" value="ПЛЕЙ-ОФ" placeholder="ПЛЕЙ-ОФ">
+              <input id="cardInputFooter" type="text" maxlength="18" value="TEAM SPIRIT" placeholder="TEAM SPIRIT">
             </label>
           </div>
 
@@ -141,6 +148,14 @@
                 <option value="NONE">Без прапора</option>
               </select>
             </div>
+            <div class="cb-subblock cb-subblock--narrow">
+              <span class="cb-mini-label">Лого команди</span>
+              <select id="cardInputTeamLogo" class="cb-select">
+                <option value="teamspirit" selected>Team Spirit</option>
+                <option value="navi">NAVI</option>
+                <option value="none">Без лого (тег)</option>
+              </select>
+            </div>
           </div>
 
           <div class="cb-avatar-bar">
@@ -162,7 +177,7 @@
             <div id="cardColorSwatches" class="cb-swatches"></div>
             <label class="cb-color-picker" title="Вибрати свій колір">
               <span>Свій</span>
-              <input id="cardCustomColor" type="color" value="#e88a2e">
+              <input id="cardCustomColor" type="color" value="#b85cff">
             </label>
           </div>
           <div id="cardFxButtons" class="cb-chip-row cb-chip-row--fx"></div>
@@ -174,7 +189,7 @@
             <div class="cb-stats-tools">
               <label class="cb-ovr-box">
                 <span>OVR</span>
-                <input id="cardInputOvr" type="number" min="1" max="99" value="95">
+                <input id="cardInputOvr" type="number" min="1" max="99" value="98">
               </label>
               <button id="cardOvrAutoBtn" class="cb-mini-btn" type="button" title="Рахувати рейтинг автоматично">Авто</button>
               <button id="cardStatLangBtn" class="cb-mini-btn" type="button" title="Перемкнути мову статів">UA / en</button>
@@ -185,6 +200,10 @@
       </section>
     </div>
   </main>
+
+  <button id="mobilePreviewJumpBtn" class="mobile-preview-jump" type="button" aria-label="Повернутись до прев'ю картки" hidden>
+    ⬆ До картки
+  </button>
 
   <script src="./app.js"></script>
 </body>
