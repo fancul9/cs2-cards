@@ -31,7 +31,7 @@ body {
     radial-gradient(circle at 84% 22%, rgba(232, 138, 46, 0.16), transparent 44%),
     radial-gradient(circle at 50% 92%, rgba(59, 123, 216, 0.18), transparent 52%),
     #060812;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body::before {
@@ -1538,17 +1538,42 @@ label {
 @media (max-width: 1040px) {
   .cards-workspace {
     grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 14px;
   }
 
   .cards-stage {
-    position: static;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    padding: 8px 12px 10px;
+    gap: 8px;
+    background:
+      radial-gradient(circle at 50% 42%, rgba(138, 79, 214, 0.22), transparent 64%),
+      rgba(9, 13, 28, 0.98);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.72), 4px 4px 0 var(--edge);
   }
 
+  .cards-stage__head,
+  .cards-stage__tip,
   .mobile-preview-jump {
-    display: inline-flex;
-    align-items: center;
+    display: none !important;
+  }
+
+  .card-tilt-wrap {
+    padding: 2px 0 4px;
+  }
+
+  .cards-stage__actions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 6px;
+  }
+
+  .card-action-btn {
+    min-height: 36px;
+    padding: 6px 6px;
+    font-size: 11px;
+    box-shadow: 2.5px 2.5px 0 var(--edge);
   }
 }
 
@@ -1590,7 +1615,7 @@ label {
   }
 
   .app-shell {
-    padding: 12px 10px calc(72px + env(safe-area-inset-bottom, 0px));
+    padding: 8px 10px calc(28px + env(safe-area-inset-bottom, 0px));
   }
 
   .cards-stage,
@@ -1600,8 +1625,11 @@ label {
   }
 
   .cards-stage {
-    padding: 12px 12px 14px;
-    gap: 12px;
+    top: env(safe-area-inset-top, 0px);
+    padding: 8px 10px 9px;
+    gap: 7px;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
   }
 
   .cards-stage__kicker {
@@ -1733,19 +1761,20 @@ label {
   }
 
   .cards-stage__actions {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
   }
 
   .card-action-btn {
-    min-height: 44px;
-    padding: 10px 8px;
-    font-size: 12.5px;
+    min-height: 36px;
+    padding: 6px 4px;
+    font-size: 10.5px;
+    letter-spacing: 0.2px;
   }
 
   .card-action-btn--green {
-    grid-column: 1 / -1;
-    font-size: 13.5px;
+    grid-column: auto;
+    font-size: 10.5px;
   }
 
   .cb-form-grid {

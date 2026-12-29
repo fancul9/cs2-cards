@@ -1070,14 +1070,20 @@ function initCardBuilder() {
     ui.cardEl.style.transform = "rotateX(0deg) rotateY(0deg)";
   });
 
-  // Dynamic responsive card scaling for narrow mobile viewports
+  // Dynamic responsive card scaling (width-constrained on desktop, compact sticky height on mobile)
   function updateCardScale() {
     if (!ui.tiltWrap || !ui.scaleBox) return;
     const wrapStyle = window.getComputedStyle(ui.tiltWrap);
     const padX = (parseFloat(wrapStyle.paddingLeft) || 0) + (parseFloat(wrapStyle.paddingRight) || 0);
     const availableW = Math.max(0, ui.tiltWrap.clientWidth - padX);
     if (!availableW) return;
-    const scale = Math.min(1, Math.max(0.62, availableW / 312));
+
+    let scale = Math.min(1, availableW / 312);
+    if (window.innerWidth <= 1040) {
+      const maxCardH = Math.max(190, Math.min(275, Math.round(window.innerHeight * 0.34)));
+      scale = Math.min(scale, maxCardH / 476);
+    }
+    scale = Math.max(0.38, scale);
     ui.scaleBox.style.setProperty("--card-scale", scale.toFixed(4));
   }
 
@@ -1514,11 +1520,11 @@ function exportCardToPng(avatarImgEl, hasAvatar, teamLogoEl, hasTeamLogo, cs2Ico
     ctx.fillText(tagTxt, metaX, metaY + 29);
   }
 
-  // 6. Portrait (transparent background + soft bottom alpha fade)
-  const px = 224;
-  const py = 70;
-  const pw = 348;
-  const ph = 372;
+  // 6. Portrait (aligned flush to the top divider line above player name, matching CSS preview 1-to-1)
+  const px = 216;
+  const py = 68;
+  const pw = 368;
+  const ph = 390;
 
   const portraitCanvas = document.createElement("canvas");
   portraitCanvas.width = pw;
