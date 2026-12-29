@@ -1,0 +1,1042 @@
+const CARD_POSITIONS = {
+  1: { ua: "КЕР", en: "POS 1", roleUa: "КЕРРІ" },
+  2: { ua: "МІД", en: "POS 2", roleUa: "МІДЕР" },
+  3: { ua: "ОФЛ", en: "POS 3", roleUa: "ОФЛЕЙН" },
+  4: { ua: "САП", en: "POS 4", roleUa: "САП 4" },
+  5: { ua: "САП", en: "POS 5", roleUa: "САП 5" }
+};
+
+const CARD_COLOR_SWATCHES = [
+  { id: "amber", label: "Плей-оф Бурштин", hex: "#e88a2e" },
+  { id: "batman", label: "Фіолетовий", hex: "#8a4fd6" },
+  { id: "gold", label: "Золотий Аегіс", hex: "#e2b24a" },
+  { id: "crimson", label: "Кримсон Dire", hex: "#e24b4b" },
+  { id: "emerald", label: "Смарагд Radiant", hex: "#38d97c" },
+  { id: "cyber", label: "Неон Блакитний", hex: "#2eb8ff" },
+  { id: "obsidian", label: "Срібло / Тінь", hex: "#94a3c8" }
+];
+
+const CARD_FX_LIST = [
+  { id: "sparks", label: "✨ Іскри" },
+  { id: "galaxy", label: "🌌 Галактика" },
+  { id: "carbon", label: "🛡️ Карбон" },
+  { id: "comic", label: "💥 Комікс" },
+  { id: "energy", label: "⚡ Енергія" },
+  { id: "holo", label: "🌈 Голограма" },
+  { id: "clean", label: "🧹 Чистий" }
+];
+
+const CARD_STAT_DEFS = [
+  { key: "farm", ua: "ФРМ", uaFull: "Фарм", en: "LAN", enFull: "Laning" },
+  { key: "gold", ua: "ЗЛТ", uaFull: "Золото", en: "FRM", enFull: "Farming" },
+  { key: "dmg", ua: "ШКД", uaFull: "Шкода", en: "FGH", enFull: "Fighting" },
+  { key: "kda", ua: "KDA", uaFull: "KDA", en: "PSH", enFull: "Pushing" },
+  { key: "push", ua: "ТСК", uaFull: "Тиск", en: "VER", enFull: "Versatility" },
+  { key: "fight", ua: "БІЙ", uaFull: "Бійки", en: "CLT", enFull: "Clutch" }
+];
+
+const CARD_PRO_PRESETS = [
+  {
+    id: "yatoro",
+    name: "YATORO",
+    team: "TS",
+    pos: 1,
+    flag: "UA",
+    badge: "AEGIS CHAMPION",
+    footer: "TEAM SPIRIT",
+    color: "#b85cff",
+    fx: "galaxy",
+    statLang: "en",
+    avatar: "./assets/players/yatoro.jpg",
+    ovr: 98,
+    stats: { farm: 97, gold: 99, dmg: 98, kda: 96, push: 95, fight: 98 }
+  },
+  {
+    id: "niku",
+    name: "NIKU",
+    team: "NAVI",
+    pos: 2,
+    flag: "UA",
+    badge: "NAVI MIDLANER",
+    footer: "NATUS VINCERE",
+    color: "#f2c12e",
+    fx: "energy",
+    statLang: "en",
+    avatar: "./assets/players/niku.jpg",
+    ovr: 93,
+    stats: { farm: 92, gold: 91, dmg: 96, kda: 94, push: 89, fight: 95 }
+  },
+  {
+    id: "pma",
+    name: "PMA",
+    team: "NAVI",
+    pos: 3,
+    flag: "UA",
+    badge: "NAVI OFFLANE",
+    footer: "NATUS VINCERE",
+    color: "#e2b24a",
+    fx: "carbon",
+    statLang: "en",
+    avatar: "./assets/players/pma.jpg",
+    ovr: 91,
+    stats: { farm: 86, gold: 88, dmg: 92, kda: 90, push: 93, fight: 96 }
+  }
+];
+
+const CARD_SQUAD_PRESETS = [
+  {
+    id: "fancul",
+    name: "FANCUL",
+    team: "PL",
+    pos: 1,
+    flag: "UA",
+    badge: "№5 · КЕРРІ",
+    footer: "ПЛЕЙ-ОФ",
+    color: "#e88a2e",
+    fx: "sparks",
+    statLang: "ua",
+    avatar: "./assets/players/fancul.jpeg",
+    ovr: 95,
+    stats: { farm: 91, gold: 91, dmg: 98, kda: 91, push: 77, fight: 75 }
+  },
+  {
+    id: "ataraxia",
+    name: "ATARAXIA",
+    team: "PL",
+    pos: 3,
+    flag: "UA",
+    badge: "KALUSH CAPTAIN",
+    footer: "PLAYERKI",
+    color: "#8a4fd6",
+    fx: "comic",
+    statLang: "ua",
+    avatar: "./assets/players/ataraxia.jpeg",
+    ovr: 94,
+    stats: { farm: 89, gold: 90, dmg: 95, kda: 93, push: 92, fight: 96 }
+  },
+  {
+    id: "gibson",
+    name: "GIBSON",
+    team: "PL",
+    pos: 2,
+    flag: "UA",
+    badge: "PAUSE MASTER",
+    footer: "PLAYERKI",
+    color: "#e24b4b",
+    fx: "energy",
+    statLang: "ua",
+    avatar: "./assets/players/gibson.jpeg",
+    ovr: 93,
+    stats: { farm: 90, gold: 92, dmg: 97, kda: 91, push: 88, fight: 94 }
+  },
+  {
+    id: "mevar",
+    name: "MEVAR",
+    team: "PL",
+    pos: 4,
+    flag: "UA",
+    badge: "MEVAR CRAZY 322",
+    footer: "PLAYERKI",
+    color: "#2eb8ff",
+    fx: "sparks",
+    statLang: "ua",
+    avatar: "./assets/players/mevar.jpeg",
+    ovr: 92,
+    stats: { farm: 82, gold: 85, dmg: 93, kda: 94, push: 86, fight: 98 }
+  },
+  {
+    id: "abrikos",
+    name: "ABRIKOS",
+    team: "PL",
+    pos: 5,
+    flag: "UA",
+    badge: "AGUSHA KEP",
+    footer: "PLAYERKI",
+    color: "#38d97c",
+    fx: "sparks",
+    statLang: "ua",
+    avatar: "./assets/players/abrikos.jpeg",
+    ovr: 91,
+    stats: { farm: 79, gold: 84, dmg: 88, kda: 93, push: 89, fight: 97 }
+  },
+  {
+    id: "hon",
+    name: "HON",
+    team: "PL",
+    pos: 2,
+    flag: "UA",
+    badge: "SHARE TANGO",
+    footer: "PLAYERKI",
+    color: "#e2b24a",
+    fx: "holo",
+    statLang: "ua",
+    avatar: "./assets/players/hon.jpeg",
+    ovr: 92,
+    stats: { farm: 91, gold: 90, dmg: 94, kda: 92, push: 87, fight: 93 }
+  },
+  {
+    id: "evlscrm",
+    name: "EVLSCRM",
+    team: "PL",
+    pos: 1,
+    flag: "UA",
+    badge: "VETMO PIRANHA",
+    footer: "PLAYERKI",
+    color: "#94a3c8",
+    fx: "carbon",
+    statLang: "ua",
+    avatar: "./assets/players/evlscrm.jpeg",
+    ovr: 93,
+    stats: { farm: 94, gold: 93, dmg: 95, kda: 92, push: 90, fight: 91 }
+  }
+];
+
+const cardState = {
+  presetId: "fancul",
+  name: "FANCUL",
+  team: "PL",
+  pos: 1,
+  flag: "UA",
+  badge: "№5 · КЕРРІ",
+  footer: "ПЛЕЙ-ОФ",
+  color: "#e88a2e",
+  fx: "sparks",
+  statLang: "ua",
+  autoOvr: false,
+  ovr: 95,
+  avatarSrc: "./assets/players/fancul.jpeg",
+  avatarZoom: 1,
+  stats: { farm: 91, gold: 91, dmg: 98, kda: 91, push: 77, fight: 75 }
+};
+
+function hexToRgb(hex) {
+  const clean = String(hex || "#8a4fd6").replace("#", "").trim();
+  const full = clean.length === 3 ? clean.split("").map((c) => c + c).join("") : clean.padEnd(6, "0");
+  const num = parseInt(full.slice(0, 6), 16);
+  return {
+    r: (num >> 16) & 255,
+    g: (num >> 8) & 255,
+    b: num & 255
+  };
+}
+
+function mixColor(rgb, targetRgb, ratio) {
+  const r = Math.round(rgb.r + (targetRgb.r - rgb.r) * ratio);
+  const g = Math.round(rgb.g + (targetRgb.g - rgb.g) * ratio);
+  const b = Math.round(rgb.b + (targetRgb.b - rgb.b) * ratio);
+  return `rgb(${r}, ${g}, ${b})`;
+}
+
+function getCardPalette(hex) {
+  const rgb = hexToRgb(hex);
+  return {
+    hex,
+    rgb,
+    rgbStr: `${rgb.r}, ${rgb.g}, ${rgb.b}`,
+    dark: mixColor(rgb, { r: 6, g: 5, b: 12 }, 0.87),
+    mid: mixColor(rgb, { r: 10, g: 8, b: 18 }, 0.68),
+    light: mixColor(rgb, { r: 255, g: 248, b: 224 }, 0.56)
+  };
+}
+
+function getFlagSvg(code) {
+  if (code === "UA") {
+    return `<svg viewBox="0 0 36 24" aria-hidden="true"><rect width="36" height="12" fill="#0057b7"/><rect y="12" width="36" height="12" fill="#ffd700"/></svg>`;
+  }
+  if (code === "PL") {
+    return `<svg viewBox="0 0 36 24" aria-hidden="true"><rect width="36" height="12" fill="#ffffff"/><rect y="12" width="36" height="12" fill="#dc143c"/></svg>`;
+  }
+  if (code === "EU") {
+    return `<svg viewBox="0 0 36 24" aria-hidden="true"><rect width="36" height="24" fill="#003399"/><circle cx="18" cy="12" r="6.5" fill="none" stroke="#ffcc00" stroke-width="2" stroke-dasharray="1.5 2.4"/></svg>`;
+  }
+  if (code === "US") {
+    return `<svg viewBox="0 0 36 24" aria-hidden="true"><rect width="36" height="24" fill="#fff"/><rect y="0" width="36" height="3.4" fill="#b22234"/><rect y="6.8" width="36" height="3.4" fill="#b22234"/><rect y="13.6" width="36" height="3.4" fill="#b22234"/><rect y="20.4" width="36" height="3.6" fill="#b22234"/><rect width="16" height="13.6" fill="#3c3b6e"/></svg>`;
+  }
+  return "";
+}
+
+function getLegendFrameSvg() {
+  return `<svg viewBox="0 0 344 498" fill="none">
+    <defs>
+      <linearGradient id="legMetal" x1="0" y1="0" x2="344" y2="498" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="var(--c-light)"/>
+        <stop offset="45%" stop-color="var(--c-accent)"/>
+        <stop offset="100%" stop-color="var(--c-light)"/>
+      </linearGradient>
+    </defs>
+    <path d="M172,6 L212,19 L288,24 L338,48 L338,420 L266,458 L172,493 L78,458 L6,420 L6,48 L56,24 L132,19 Z" stroke="url(#legMetal)" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M172,15 L209,27 L283,31 L330,53 L330,415 L262,450 L172,483 L82,450 L14,415 L14,53 L61,31 L135,27 Z" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" stroke-linejoin="round"/>
+    <polygon points="172,2 184,15 172,28 160,15" fill="var(--c-light)" stroke="#000" stroke-width="2"/>
+    <polygon points="172,7 178,15 172,23 166,15" fill="var(--c-accent)"/>
+  </svg>`;
+}
+
+function getLegendEmblemSvg() {
+  return `<svg width="132" height="132" viewBox="0 0 120 120" fill="none">
+    <circle cx="60" cy="60" r="52" stroke="var(--c-light)" stroke-width="5"/>
+    <circle cx="60" cy="60" r="40" stroke="var(--c-accent)" stroke-width="3" stroke-dasharray="10 6"/>
+    <path d="M38,40 L82,80 M76,34 L86,44 M34,76 L44,86" stroke="var(--c-light)" stroke-width="8" stroke-linecap="round"/>
+  </svg>`;
+}
+
+function initCardBuilder() {
+  const cardEl = document.querySelector("#dotaCard");
+  if (!cardEl) return;
+
+  const ui = {
+    cardEl,
+    tiltWrap: document.querySelector("#cardTiltWrap"),
+    watermark: document.querySelector("#cardWatermark"),
+    emblem: cardEl.querySelector(".dcard__emblem"),
+    frameSvg: document.querySelector("#cardFrameSvg"),
+    ovr: document.querySelector("#cardOvr"),
+    pos: document.querySelector("#cardPos"),
+    flag: document.querySelector("#cardFlag"),
+    team: document.querySelector("#cardTeam"),
+    avatarImg: document.querySelector("#cardAvatarImg"),
+    avatarFallback: document.querySelector("#cardAvatarFallback"),
+    avatarInitials: document.querySelector("#cardAvatarInitials"),
+    badge: document.querySelector("#cardBadge"),
+    name: document.querySelector("#cardName"),
+    statsGrid: document.querySelector("#cardStatsGrid"),
+    footerText: document.querySelector("#cardFooterText"),
+    dotaIconImg: document.querySelector("#cardDotaIcon"),
+
+    proPresets: document.querySelector("#cardProPresets"),
+    squadPresets: document.querySelector("#cardSquadPresets"),
+    inputName: document.querySelector("#cardInputName"),
+    inputTeam: document.querySelector("#cardInputTeam"),
+    inputBadge: document.querySelector("#cardInputBadge"),
+    inputFooter: document.querySelector("#cardInputFooter"),
+    inputFlag: document.querySelector("#cardInputFlag"),
+    posButtons: document.querySelector("#cardPosButtons"),
+    avatarFile: document.querySelector("#cardAvatarFile"),
+    avatarZoom: document.querySelector("#cardAvatarZoom"),
+    avatarClearBtn: document.querySelector("#cardAvatarClearBtn"),
+    colorSwatches: document.querySelector("#cardColorSwatches"),
+    customColor: document.querySelector("#cardCustomColor"),
+    fxButtons: document.querySelector("#cardFxButtons"),
+    inputOvr: document.querySelector("#cardInputOvr"),
+    ovrAutoBtn: document.querySelector("#cardOvrAutoBtn"),
+    statLangBtn: document.querySelector("#cardStatLangBtn"),
+    statsControls: document.querySelector("#cardStatsControls"),
+    randomStatsBtn: document.querySelector("#cardRandomStatsBtn"),
+    randomAllBtn: document.querySelector("#cardRandomAllBtn"),
+    exportBtn: document.querySelector("#cardExportBtn")
+  };
+
+  let avatarLoadFailed = false;
+
+  ui.avatarImg.addEventListener("load", () => {
+    avatarLoadFailed = false;
+    ui.avatarImg.hidden = false;
+    ui.avatarFallback.hidden = true;
+  });
+
+  ui.avatarImg.addEventListener("error", () => {
+    avatarLoadFailed = true;
+    ui.avatarImg.hidden = true;
+    ui.avatarFallback.hidden = false;
+  });
+
+  function computeAutoOvr() {
+    const vals = CARD_STAT_DEFS.map((d) => Number(cardState.stats[d.key]) || 0);
+    const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+    return Math.max(1, Math.min(99, Math.round(avg + 2)));
+  }
+
+  function renderPresetButtons() {
+    ui.proPresets.innerHTML = "";
+    CARD_PRO_PRESETS.forEach((p) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `cb-chip cb-chip--pro${cardState.presetId === p.id ? " cb-chip--active" : ""}`;
+      btn.textContent = `${p.name} (${p.team})`;
+      btn.addEventListener("click", () => applyPreset(p));
+      ui.proPresets.appendChild(btn);
+    });
+
+    ui.squadPresets.innerHTML = "";
+    CARD_SQUAD_PRESETS.forEach((p) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `cb-chip${cardState.presetId === p.id ? " cb-chip--active" : ""}`;
+      btn.textContent = p.name;
+      btn.addEventListener("click", () => applyPreset(p));
+      ui.squadPresets.appendChild(btn);
+    });
+
+    const customBtn = document.createElement("button");
+    customBtn.type = "button";
+    customBtn.className = `cb-chip${cardState.presetId === "custom" ? " cb-chip--active" : ""}`;
+    customBtn.textContent = "✏️ Свій гравець";
+    customBtn.addEventListener("click", () => {
+      cardState.presetId = "custom";
+      cardState.name = "NEW PLAYER";
+      cardState.team = "PL";
+      cardState.badge = "CUSTOM CARD";
+      cardState.footer = "DOTA 2";
+      cardState.avatarSrc = "";
+      syncInputsFromState();
+      renderCardPreview();
+      renderPresetButtons();
+      ui.inputName.focus();
+      ui.inputName.select();
+    });
+    ui.squadPresets.appendChild(customBtn);
+  }
+
+  function renderSwatches() {
+    ui.colorSwatches.innerHTML = "";
+    CARD_COLOR_SWATCHES.forEach((sw) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `cb-swatch${cardState.color.toLowerCase() === sw.hex.toLowerCase() ? " cb-swatch--active" : ""}`;
+      btn.style.background = sw.hex;
+      btn.title = sw.label;
+      btn.addEventListener("click", () => {
+        cardState.color = sw.hex;
+        ui.customColor.value = sw.hex;
+        renderSwatches();
+        renderCardPreview();
+      });
+      ui.colorSwatches.appendChild(btn);
+    });
+  }
+
+  function renderFxButtons() {
+    ui.fxButtons.innerHTML = "";
+    CARD_FX_LIST.forEach((fx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `cb-chip${cardState.fx === fx.id ? " cb-chip--active" : ""}`;
+      btn.textContent = fx.label;
+      btn.addEventListener("click", () => {
+        cardState.fx = fx.id;
+        renderFxButtons();
+        renderCardPreview();
+      });
+      ui.fxButtons.appendChild(btn);
+    });
+  }
+
+  function renderStatControls() {
+    ui.statsControls.innerHTML = "";
+    CARD_STAT_DEFS.forEach((def) => {
+      const item = document.createElement("div");
+      item.className = "cb-stat-item";
+
+      const labelCode = cardState.statLang === "en" ? def.en : def.ua;
+      const labelFull = cardState.statLang === "en" ? def.enFull : def.uaFull;
+      const val = cardState.stats[def.key];
+
+      item.innerHTML = `
+        <div class="cb-stat-item__top">
+          <span class="cb-stat-item__label">${labelCode}<small>${labelFull}</small></span>
+          <input class="cb-stat-item__num" type="number" min="1" max="99" value="${val}" data-stat-num="${def.key}">
+        </div>
+        <input class="cb-stat-item__range" type="range" min="1" max="99" value="${val}" data-stat-range="${def.key}">
+      `;
+
+      const numInput = item.querySelector(`[data-stat-num="${def.key}"]`);
+      const rangeInput = item.querySelector(`[data-stat-range="${def.key}"]`);
+
+      const onStatChange = (raw) => {
+        const clamped = Math.max(1, Math.min(99, parseInt(raw, 10) || 1));
+        cardState.stats[def.key] = clamped;
+        numInput.value = String(clamped);
+        rangeInput.value = String(clamped);
+        if (cardState.autoOvr) {
+          cardState.ovr = computeAutoOvr();
+          ui.inputOvr.value = String(cardState.ovr);
+        }
+        renderCardPreview();
+      };
+
+      numInput.addEventListener("input", () => onStatChange(numInput.value));
+      rangeInput.addEventListener("input", () => onStatChange(rangeInput.value));
+      ui.statsControls.appendChild(item);
+    });
+  }
+
+  function syncInputsFromState() {
+    ui.inputName.value = cardState.name;
+    ui.inputTeam.value = cardState.team;
+    ui.inputBadge.value = cardState.badge;
+    ui.inputFooter.value = cardState.footer;
+    ui.inputFlag.value = cardState.flag;
+    ui.customColor.value = cardState.color;
+    ui.avatarZoom.value = String(cardState.avatarZoom);
+    ui.inputOvr.value = String(cardState.ovr);
+    ui.ovrAutoBtn.classList.toggle("cb-mini-btn--active", cardState.autoOvr);
+    ui.statLangBtn.textContent = cardState.statLang === "ua" ? "UA / en" : "ua / EN";
+
+    ui.posButtons.querySelectorAll("[data-pos]").forEach((btn) => {
+      btn.classList.toggle("cb-pos-btn--active", Number(btn.dataset.pos) === Number(cardState.pos));
+    });
+    renderSwatches();
+    renderFxButtons();
+    renderStatControls();
+  }
+
+  function applyPreset(preset) {
+    cardState.presetId = preset.id;
+    cardState.name = preset.name;
+    cardState.team = preset.team;
+    cardState.pos = preset.pos;
+    cardState.flag = preset.flag;
+    cardState.badge = preset.badge;
+    cardState.footer = preset.footer;
+    cardState.color = preset.color;
+    cardState.fx = preset.fx;
+    cardState.statLang = preset.statLang;
+    cardState.avatarSrc = preset.avatar;
+    cardState.avatarZoom = 1;
+    cardState.autoOvr = false;
+    cardState.ovr = preset.ovr;
+    cardState.stats = { ...preset.stats };
+    syncInputsFromState();
+    renderPresetButtons();
+    renderCardPreview();
+  }
+
+  function renderCardPreview() {
+    const pal = getCardPalette(cardState.color);
+    ui.cardEl.style.setProperty("--c-accent", pal.hex);
+    ui.cardEl.style.setProperty("--c-accent-rgb", pal.rgbStr);
+    ui.cardEl.style.setProperty("--c-dark", pal.dark);
+    ui.cardEl.style.setProperty("--c-mid", pal.mid);
+    ui.cardEl.style.setProperty("--c-light", pal.light);
+    ui.cardEl.style.setProperty("--avatar-zoom", String(cardState.avatarZoom));
+
+    ui.cardEl.className = `dcard dcard--legend dcard--fx-${cardState.fx}`;
+    ui.cardEl.dataset.fx = cardState.fx;
+
+    ui.frameSvg.innerHTML = getLegendFrameSvg();
+    ui.emblem.innerHTML = getLegendEmblemSvg();
+
+    const wmToken = (cardState.team || "DOTA 2").toUpperCase();
+    const wmRow = `${wmToken}  ${wmToken}  ${wmToken}  ${wmToken}`;
+    ui.watermark.innerHTML = Array.from({ length: 8 }, (_, idx) =>
+      `<span style="margin-left:${idx % 2 ? "-36px" : "0"}">${wmRow}</span>`
+    ).join("");
+
+    const posInfo = CARD_POSITIONS[cardState.pos] || CARD_POSITIONS[1];
+    ui.ovr.textContent = String(cardState.ovr);
+    ui.pos.textContent = cardState.statLang === "en" ? posInfo.en : posInfo.ua;
+    ui.flag.innerHTML = getFlagSvg(cardState.flag);
+    ui.team.textContent = cardState.team.trim().toUpperCase();
+    ui.badge.textContent = cardState.badge.trim().toUpperCase();
+    ui.name.textContent = (cardState.name.trim() || "PLAYER").toUpperCase();
+    ui.footerText.textContent = cardState.footer.trim().toUpperCase();
+
+    const initials = (cardState.name.trim() || "PL").replace(/[^a-zA-Zа-яА-ЯіІїЇєЄ0-9]/g, "").slice(0, 2).toUpperCase() || "PL";
+    ui.avatarInitials.textContent = initials;
+
+    if (cardState.avatarSrc) {
+      if (ui.avatarImg.getAttribute("src") !== cardState.avatarSrc) {
+        avatarLoadFailed = false;
+        ui.avatarImg.hidden = false;
+        ui.avatarFallback.hidden = true;
+        ui.avatarImg.src = cardState.avatarSrc;
+      } else if (!avatarLoadFailed) {
+        ui.avatarImg.hidden = false;
+        ui.avatarFallback.hidden = true;
+      }
+    } else {
+      ui.avatarImg.removeAttribute("src");
+      ui.avatarImg.hidden = true;
+      ui.avatarFallback.hidden = false;
+    }
+
+    ui.statsGrid.innerHTML = CARD_STAT_DEFS.map((def) => {
+      const code = cardState.statLang === "en" ? def.en : def.ua;
+      const val = cardState.stats[def.key];
+      return `<div class="dcard__stat"><span class="dcard__stat-val">${val}</span><span class="dcard__stat-lbl">${code}</span></div>`;
+    }).join("");
+  }
+
+  function loadAvatarFile(file) {
+    if (!file) return;
+    if (file.type && !file.type.startsWith("image/")) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      avatarLoadFailed = false;
+      cardState.avatarSrc = String(reader.result || "");
+      cardState.avatarZoom = 1;
+      ui.avatarZoom.value = "1";
+      renderCardPreview();
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function randomizeStats() {
+    CARD_STAT_DEFS.forEach((def) => {
+      cardState.stats[def.key] = Math.floor(68 + Math.random() * 31);
+    });
+    cardState.autoOvr = true;
+    cardState.ovr = computeAutoOvr();
+    syncInputsFromState();
+    renderCardPreview();
+  }
+
+  function randomizeAll() {
+    const sw = CARD_COLOR_SWATCHES[Math.floor(Math.random() * CARD_COLOR_SWATCHES.length)];
+    const fx = CARD_FX_LIST[Math.floor(Math.random() * (CARD_FX_LIST.length - 1))];
+    const pos = Math.floor(1 + Math.random() * 5);
+    cardState.color = sw.hex;
+    cardState.fx = fx.id;
+    cardState.pos = pos;
+    cardState.badge = `№${Math.floor(1 + Math.random() * 10)} · ${CARD_POSITIONS[pos].roleUa}`;
+    randomizeStats();
+  }
+
+  ui.posButtons.querySelectorAll("[data-pos]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      cardState.pos = Number(btn.dataset.pos);
+      syncInputsFromState();
+      renderCardPreview();
+    });
+  });
+
+  ui.inputName.addEventListener("input", () => {
+    cardState.name = ui.inputName.value;
+    renderCardPreview();
+  });
+  ui.inputTeam.addEventListener("input", () => {
+    cardState.team = ui.inputTeam.value;
+    renderCardPreview();
+  });
+  ui.inputBadge.addEventListener("input", () => {
+    cardState.badge = ui.inputBadge.value;
+    renderCardPreview();
+  });
+  ui.inputFooter.addEventListener("input", () => {
+    cardState.footer = ui.inputFooter.value;
+    renderCardPreview();
+  });
+  ui.inputFlag.addEventListener("change", () => {
+    cardState.flag = ui.inputFlag.value;
+    renderCardPreview();
+  });
+
+  ui.customColor.addEventListener("input", () => {
+    cardState.color = ui.customColor.value;
+    renderSwatches();
+    renderCardPreview();
+  });
+
+  ui.avatarFile.addEventListener("change", () => {
+    if (ui.avatarFile.files && ui.avatarFile.files[0]) {
+      loadAvatarFile(ui.avatarFile.files[0]);
+      ui.avatarFile.value = "";
+    }
+  });
+  ui.avatarZoom.addEventListener("input", () => {
+    cardState.avatarZoom = Number(ui.avatarZoom.value) || 1;
+    renderCardPreview();
+  });
+  ui.avatarClearBtn.addEventListener("click", () => {
+    cardState.avatarSrc = "";
+    renderCardPreview();
+  });
+
+  ui.inputOvr.addEventListener("input", () => {
+    const val = Math.max(1, Math.min(99, parseInt(ui.inputOvr.value, 10) || 1));
+    cardState.autoOvr = false;
+    cardState.ovr = val;
+    ui.ovrAutoBtn.classList.remove("cb-mini-btn--active");
+    renderCardPreview();
+  });
+  ui.ovrAutoBtn.addEventListener("click", () => {
+    cardState.autoOvr = !cardState.autoOvr;
+    if (cardState.autoOvr) {
+      cardState.ovr = computeAutoOvr();
+      ui.inputOvr.value = String(cardState.ovr);
+    }
+    ui.ovrAutoBtn.classList.toggle("cb-mini-btn--active", cardState.autoOvr);
+    renderCardPreview();
+  });
+  ui.statLangBtn.addEventListener("click", () => {
+    cardState.statLang = cardState.statLang === "ua" ? "en" : "ua";
+    syncInputsFromState();
+    renderCardPreview();
+  });
+
+  ui.randomStatsBtn.addEventListener("click", randomizeStats);
+  ui.randomAllBtn.addEventListener("click", randomizeAll);
+  ui.exportBtn.addEventListener("click", () =>
+    exportCardToPng(ui.avatarImg, !avatarLoadFailed && Boolean(cardState.avatarSrc), ui.dotaIconImg)
+  );
+
+  // Drag & Drop avatar onto card
+  ui.tiltWrap.addEventListener("dragover", (event) => {
+    event.preventDefault();
+    ui.tiltWrap.classList.add("card-tilt-wrap--dragover");
+  });
+  ui.tiltWrap.addEventListener("dragleave", () => {
+    ui.tiltWrap.classList.remove("card-tilt-wrap--dragover");
+  });
+  ui.tiltWrap.addEventListener("drop", (event) => {
+    event.preventDefault();
+    ui.tiltWrap.classList.remove("card-tilt-wrap--dragover");
+    const file = event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0];
+    if (file) loadAvatarFile(file);
+  });
+
+  // Ctrl+V paste image directly onto card
+  window.addEventListener("paste", (event) => {
+    const items = event.clipboardData && event.clipboardData.items;
+    if (!items) return;
+    for (const item of items) {
+      if (item.type && item.type.startsWith("image/")) {
+        const file = item.getAsFile();
+        if (file) {
+          event.preventDefault();
+          loadAvatarFile(file);
+          break;
+        }
+      }
+    }
+  });
+
+  // Subtle 3D tilt + holographic glare
+  ui.cardEl.addEventListener("pointermove", (event) => {
+    const rect = ui.cardEl.getBoundingClientRect();
+    const px = (event.clientX - rect.left) / rect.width;
+    const py = (event.clientY - rect.top) / rect.height;
+    const rotY = (px - 0.5) * 16;
+    const rotX = (0.5 - py) * 14;
+    ui.cardEl.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+    ui.cardEl.style.setProperty("--glare-x", `${(px * 100).toFixed(1)}%`);
+    ui.cardEl.style.setProperty("--glare-y", `${(py * 100).toFixed(1)}%`);
+  });
+  ui.cardEl.addEventListener("pointerleave", () => {
+    ui.cardEl.style.transform = "rotateX(0deg) rotateY(0deg)";
+  });
+
+  syncInputsFromState();
+  renderPresetButtons();
+  renderCardPreview();
+}
+
+function traceLegendShieldPath(ctx, W, H) {
+  ctx.beginPath();
+  ctx.moveTo(W * 0.5, H * 0.012);
+  ctx.lineTo(W * 0.62, H * 0.038);
+  ctx.lineTo(W * 0.84, H * 0.048);
+  ctx.lineTo(W * 0.98, H * 0.095);
+  ctx.lineTo(W * 0.98, H * 0.845);
+  ctx.lineTo(W * 0.77, H * 0.92);
+  ctx.lineTo(W * 0.5, H * 0.99);
+  ctx.lineTo(W * 0.23, H * 0.92);
+  ctx.lineTo(W * 0.02, H * 0.845);
+  ctx.lineTo(W * 0.02, H * 0.095);
+  ctx.lineTo(W * 0.16, H * 0.048);
+  ctx.lineTo(W * 0.38, H * 0.038);
+  ctx.closePath();
+}
+
+function drawCanvasFlag(ctx, code, x, y, w, h) {
+  if (!code || code === "NONE") return;
+  ctx.save();
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, 5);
+  ctx.clip();
+  if (code === "UA") {
+    ctx.fillStyle = "#0057b7";
+    ctx.fillRect(x, y, w, h / 2);
+    ctx.fillStyle = "#ffd700";
+    ctx.fillRect(x, y + h / 2, w, h / 2);
+  } else if (code === "PL") {
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(x, y, w, h / 2);
+    ctx.fillStyle = "#dc143c";
+    ctx.fillRect(x, y + h / 2, w, h / 2);
+  } else if (code === "EU") {
+    ctx.fillStyle = "#003399";
+    ctx.fillRect(x, y, w, h);
+    ctx.strokeStyle = "#ffcc00";
+    ctx.lineWidth = 4;
+    ctx.setLineDash([4, 6]);
+    ctx.beginPath();
+    ctx.arc(x + w / 2, y + h / 2, h * 0.28, 0, Math.PI * 2);
+    ctx.stroke();
+  } else if (code === "US") {
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(x, y, w, h);
+    ctx.fillStyle = "#b22234";
+    for (let i = 0; i < 4; i += 1) {
+      ctx.fillRect(x, y + i * (h / 3.5), w, h / 7);
+    }
+    ctx.fillStyle = "#3c3b6e";
+    ctx.fillRect(x, y, w * 0.45, h * 0.56);
+  }
+  ctx.restore();
+  ctx.strokeStyle = "rgba(255,255,255,0.5)";
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, 5);
+  ctx.stroke();
+}
+
+function exportCardToPng(avatarImgEl, hasAvatar, dotaIconEl) {
+  const W = 688;
+  const H = 996;
+  const canvas = document.createElement("canvas");
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  const pal = getCardPalette(cardState.color);
+  const fontFam = '"Tektur", "Roboto", "Segoe UI", sans-serif';
+
+  ctx.save();
+  traceLegendShieldPath(ctx, W, H);
+  ctx.clip();
+
+  const bgGrad = ctx.createLinearGradient(0, 0, W * 0.4, H);
+  bgGrad.addColorStop(0, pal.mid);
+  bgGrad.addColorStop(0.58, pal.dark);
+  bgGrad.addColorStop(1, "#07050b");
+  ctx.fillStyle = bgGrad;
+  ctx.fillRect(0, 0, W, H);
+
+  const glow1 = ctx.createRadialGradient(W * 0.66, H * 0.24, 10, W * 0.66, H * 0.24, W * 0.6);
+  glow1.addColorStop(0, `rgba(${pal.rgbStr}, 0.45)`);
+  glow1.addColorStop(1, "transparent");
+  ctx.fillStyle = glow1;
+  ctx.fillRect(0, 0, W, H);
+
+  // Watermark
+  ctx.save();
+  ctx.translate(W / 2, H / 2);
+  ctx.rotate((-18 * Math.PI) / 180);
+  ctx.font = `900 76px ${fontFam}`;
+  ctx.fillStyle = `rgba(${pal.rgbStr}, 0.05)`;
+  ctx.textAlign = "center";
+  const wm = (cardState.team || "DOTA 2").toUpperCase();
+  const wmLine = `${wm}   ${wm}   ${wm}   ${wm}`;
+  for (let row = -5; row <= 5; row += 1) {
+    ctx.fillText(wmLine, row % 2 ? -60 : 0, row * 105);
+  }
+  ctx.restore();
+
+  // Background effect
+  if (cardState.fx === "sparks" || cardState.fx === "galaxy") {
+    const pts = [
+      [0.14, 0.2, 5], [0.84, 0.16, 4], [0.28, 0.66, 6], [0.78, 0.72, 4.5],
+      [0.52, 0.84, 5], [0.9, 0.42, 3.5], [0.12, 0.48, 5], [0.64, 0.12, 3.8],
+      [0.42, 0.36, 5.5], [0.88, 0.82, 4], [0.2, 0.82, 4.5], [0.72, 0.54, 6]
+    ];
+    pts.forEach(([px, py, r], i) => {
+      ctx.beginPath();
+      ctx.fillStyle = i % 2 === 0 ? "#ffe9b8" : `rgba(${pal.rgbStr}, 0.95)`;
+      ctx.arc(W * px, H * py, r, 0, Math.PI * 2);
+      ctx.fill();
+    });
+  } else if (cardState.fx === "carbon") {
+    ctx.strokeStyle = "rgba(255,255,255,0.06)";
+    ctx.lineWidth = 6;
+    for (let i = -H; i < W + H; i += 22) {
+      ctx.beginPath();
+      ctx.moveTo(i, 0);
+      ctx.lineTo(i + H, H);
+      ctx.stroke();
+    }
+  } else if (cardState.fx === "comic") {
+    ctx.fillStyle = `rgba(${pal.rgbStr}, 0.22)`;
+    for (let y = 10; y < H; y += 18) {
+      for (let x = 10; x < W; x += 18) {
+        ctx.beginPath();
+        ctx.arc(x, y, 3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  } else if (cardState.fx === "energy") {
+    ctx.strokeStyle = `rgba(${pal.rgbStr}, 0.22)`;
+    ctx.lineWidth = 6;
+    for (let i = -H; i < W + H; i += 80) {
+      ctx.beginPath();
+      ctx.moveTo(i, H);
+      ctx.lineTo(i + H * 0.6, 0);
+      ctx.stroke();
+    }
+  } else if (cardState.fx === "holo") {
+    const holo = ctx.createLinearGradient(0, 0, W, H);
+    holo.addColorStop(0, "rgba(255,80,180,0.18)");
+    holo.addColorStop(0.35, "rgba(80,220,255,0.22)");
+    holo.addColorStop(0.7, "rgba(255,232,100,0.2)");
+    holo.addColorStop(1, "rgba(150,90,255,0.22)");
+    ctx.fillStyle = holo;
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  // Top-left metadata
+  const posInfo = CARD_POSITIONS[cardState.pos] || CARD_POSITIONS[1];
+  const posText = cardState.statLang === "en" ? posInfo.en : posInfo.ua;
+
+  ctx.textAlign = "center";
+  ctx.font = `900 112px ${fontFam}`;
+  ctx.fillStyle = "#000";
+  ctx.fillText(String(cardState.ovr), 132 + 5, 168 + 5);
+  ctx.fillStyle = pal.light;
+  ctx.fillText(String(cardState.ovr), 132, 168);
+
+  ctx.font = `900 38px ${fontFam}`;
+  ctx.fillStyle = "#ffffff";
+  ctx.fillText(posText, 132, 218);
+
+  let metaY = 238;
+  if (cardState.flag !== "NONE") {
+    drawCanvasFlag(ctx, cardState.flag, 88, metaY, 88, 56);
+    metaY += 74;
+  }
+
+  if (cardState.team.trim()) {
+    ctx.fillStyle = "rgba(0,0,0,0.45)";
+    ctx.strokeStyle = `rgba(${pal.rgbStr}, 0.85)`;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.roundRect(82, metaY, 100, 44, 8);
+    ctx.fill();
+    ctx.stroke();
+    ctx.font = `900 26px ${fontFam}`;
+    ctx.fillStyle = "#fff";
+    ctx.fillText(cardState.team.trim().toUpperCase(), 132, metaY + 31);
+  }
+
+  // Portrait
+  const px = 266;
+  const py = 78;
+  const pw = 344;
+  const ph = 356;
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.roundRect(px, py, pw, ph, 20);
+  ctx.clip();
+
+  ctx.fillStyle = "#14192e";
+  ctx.fillRect(px, py, pw, ph);
+
+  if (hasAvatar && avatarImgEl && avatarImgEl.naturalWidth > 0) {
+    const iw = avatarImgEl.naturalWidth;
+    const ih = avatarImgEl.naturalHeight;
+    const scale = Math.max(pw / iw, ph / ih) * cardState.avatarZoom;
+    const dw = iw * scale;
+    const dh = ih * scale;
+    const dx = px + (pw - dw) / 2;
+    const dy = py + (ph - dh) * 0.25;
+    ctx.drawImage(avatarImgEl, dx, dy, dw, dh);
+  } else {
+    ctx.font = `900 108px ${fontFam}`;
+    ctx.fillStyle = pal.light;
+    ctx.textAlign = "center";
+    const init = (cardState.name.trim() || "PL").replace(/[^a-zA-Zа-яА-ЯіІїЇєЄ0-9]/g, "").slice(0, 2).toUpperCase() || "PL";
+    ctx.fillText(init, px + pw / 2, py + ph / 2 + 36);
+  }
+
+  const fade = ctx.createLinearGradient(0, py + ph * 0.65, 0, py + ph);
+  fade.addColorStop(0, "transparent");
+  fade.addColorStop(1, pal.dark);
+  ctx.fillStyle = fade;
+  ctx.fillRect(px, py + ph * 0.65, pw, ph * 0.35 + 4);
+  ctx.restore();
+
+  // Badge ribbon
+  if (cardState.badge.trim()) {
+    const bText = cardState.badge.trim().toUpperCase();
+    ctx.font = `900 22px ${fontFam}`;
+    const bw = Math.min(340, Math.max(170, ctx.measureText(bText).width + 44));
+    const bx = px + pw - bw + 6;
+    const by = py + ph - 26;
+    ctx.fillStyle = "#110d1e";
+    ctx.strokeStyle = pal.light;
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.roundRect(bx, by, bw, 42, 6);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = "#fff";
+    ctx.textAlign = "center";
+    ctx.fillText(bText, bx + bw / 2, by + 29);
+  }
+
+  // Player Name
+  const nameY = 515;
+  ctx.strokeStyle = `rgba(${pal.rgbStr}, 0.55)`;
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(64, nameY - 62);
+  ctx.lineTo(W - 64, nameY - 62);
+  ctx.moveTo(64, nameY + 24);
+  ctx.lineTo(W - 64, nameY + 24);
+  ctx.stroke();
+
+  ctx.font = `900 62px ${fontFam}`;
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#000";
+  ctx.fillText((cardState.name.trim() || "PLAYER").toUpperCase(), W / 2 + 4, nameY + 4);
+  ctx.fillStyle = "#ffffff";
+  ctx.fillText((cardState.name.trim() || "PLAYER").toUpperCase(), W / 2, nameY);
+
+  // Stats 2x3
+  ctx.strokeStyle = `rgba(${pal.rgbStr}, 0.75)`;
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(W / 2, 576);
+  ctx.lineTo(W / 2, 796);
+  ctx.stroke();
+
+  CARD_STAT_DEFS.forEach((def, idx) => {
+    const col = idx % 2;
+    const row = Math.floor(idx / 2);
+    const cx = col === 0 ? W * 0.29 : W * 0.71;
+    const cy = 626 + row * 72;
+    const val = String(cardState.stats[def.key]);
+    const lbl = cardState.statLang === "en" ? def.en : def.ua;
+
+    ctx.textAlign = "right";
+    ctx.font = `900 48px ${fontFam}`;
+    ctx.fillStyle = pal.light;
+    ctx.fillText(val, cx - 6, cy);
+
+    ctx.textAlign = "left";
+    ctx.font = `700 28px ${fontFam}`;
+    ctx.fillStyle = "rgba(242,236,255,0.82)";
+    ctx.fillText(lbl, cx + 10, cy - 2);
+  });
+
+  // Footer text + Dota 2 icon
+  if (cardState.footer.trim()) {
+    ctx.textAlign = "center";
+    ctx.font = `800 22px ${fontFam}`;
+    ctx.fillStyle = pal.light;
+    ctx.fillText(cardState.footer.trim().toUpperCase(), W / 2, 858);
+  }
+  if (dotaIconEl && dotaIconEl.complete && dotaIconEl.naturalWidth > 0) {
+    const iconSize = 60;
+    ctx.drawImage(dotaIconEl, (W - iconSize) / 2, 878, iconSize, iconSize);
+  }
+
+  ctx.restore();
+
+  traceLegendShieldPath(ctx, W, H);
+  ctx.strokeStyle = pal.light;
+  ctx.lineWidth = 12;
+  ctx.stroke();
+
+  try {
+    const link = document.createElement("a");
+    const safeName = (cardState.name.trim() || "player").toLowerCase().replace(/[^a-z0-9а-яіїє_-]+/gi, "_");
+    link.download = `${safeName}_card.png`;
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  } catch {
+    window.alert("Щоб завантажити PNG, відкрий сайт через localhost або GitHub Pages, або завантаж своє фото кнопкою «Завантажити аватарку».");
+  }
+}
+
+initCardBuilder();
